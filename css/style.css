@@ -47,7 +47,13 @@ summary::-webkit-details-marker { display: none; }
 [hidden] { display: none !important; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .icon { flex: none; filter: brightness(0) invert(1); }
-.logo { width: 13.5rem; height: auto; }
+.logo {
+  width: 13.5rem;
+  height: auto;
+  /* Prolonger la fente du B (de 239 à 243 px sur 445) jusqu'à sa boucle supérieure. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 54.61% 100%, 54.61% 50%,
+                     53.71% 50%, 53.71% 100%, 0 100%);
+}
 .sr-only, .skip:not(:focus) {
   position: absolute;
   width: 1px;
