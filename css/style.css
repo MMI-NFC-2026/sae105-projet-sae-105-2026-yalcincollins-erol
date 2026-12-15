@@ -302,7 +302,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 }
 .showcase .cover { padding-bottom: var(--trace-gap); }
 .showcase .cover-inner {
-  min-height: clamp(36rem, var(--cover-height), 55rem);
+  min-height: clamp(36rem, var(--cover-height) - var(--trace-gap), 55rem);
   height: 100%;
   padding-bottom: calc(var(--control-offset) + 4rem);
 }
@@ -631,11 +631,14 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 .to-top .icon { transform: rotate(-90deg); }
 
-/* Laisser de la place aux barres du navigateur sur téléphone. */
-@media (max-width: 38.99rem) and (max-height: 45rem) {
+/* Garder la place des deux circuits et du séparateur sur téléphone. */
+@media (max-width: 38.99rem) and (max-height: 56rem) {
   .showcase .cover-inner { padding-top: 6.75rem; gap: 1rem; }
   .showcase .cover-text p { margin-block: .9rem 1rem; }
   .showcase h1, .showcase h2 { font-size: clamp(2.7rem, min(14.75vw, 7.5svh), 3.25rem); }
+}
+
+@media (max-width: 38.99rem) and (max-height: 45rem) {
   .menu-panel { padding-block: 1rem; }
   .menu-panel .motto { display: none; }
 }
