@@ -20,6 +20,7 @@
   --max: 76rem;
   --notch: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
   --divider-height: min(16vw, clamp(4rem, 6vw, 7rem));
+  --cover-height: calc(100svh - var(--divider-height));
 }
 
 * { box-sizing: border-box; }
@@ -289,7 +290,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .cover-text { max-width: 51rem; }
 .cover-text .byline { margin-top: 1.25rem; }
 .showcase .cover-inner {
-  min-height: clamp(43rem, 92svh, 55rem);
+  min-height: clamp(36rem, var(--cover-height), 55rem);
   height: 100%;
   padding-bottom: 7.4rem;
 }
@@ -510,7 +511,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   content: "";
   display: block;
   height: var(--divider-height);
-  background: var(--black) url("../assets/separateur.svg") no-repeat center / 100% 100%;
+  background: var(--black) url("../assets/circuit-separateur.svg") no-repeat center / 100% 100%;
   pointer-events: none;
 }
 .showcase::after, .article-cover::after {
@@ -547,7 +548,8 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* Laisser de la place aux barres du navigateur sur téléphone. */
 @media (max-width: 38.99rem) and (max-height: 45rem) {
-  .showcase .cover-inner { min-height: 41rem; padding-bottom: 6rem; }
+  .showcase .cover-inner { padding-block: 6.75rem 6rem; gap: 1.25rem; }
+  .showcase h1, .showcase h2 { font-size: min(14.75vw, 3.25rem); }
   .showcase .controls { bottom: 1.35rem; }
   .menu-panel { padding-block: 1rem; }
   .menu-panel .motto { display: none; }
@@ -578,7 +580,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   }
   .showcase .action { width: 22rem; }
   .cover-inner, .showcase .cover-inner { padding-top: 9.5rem; }
-  .showcase .cover-inner { min-height: clamp(52rem, 93svh, 64rem); }
+  .showcase .cover-inner { min-height: clamp(41rem, var(--cover-height), 64rem); }
   .cover::before {
     background: linear-gradient(90deg, var(--black) 32%, #000000df 42%, #0006 55%, transparent 72%),
                 linear-gradient(#0002 48%, #000c);
@@ -649,20 +651,21 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
   .languages a { width: 3.4rem; border-block: 0; }
   .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
+  .showcase { --control-offset: clamp(2.25rem, 7svh, 7rem); }
   .showcase .cover-inner {
-    min-height: clamp(46rem, 95svh, 65rem);
-    padding-block: 9.5rem clamp(4rem, 9svh, 7rem);
+    min-height: clamp(38rem, var(--cover-height), 65rem);
+    padding-block: clamp(7.5rem, 16svh, 9.5rem) var(--control-offset);
   }
   .showcase .controls {
     left: auto;
     right: max(var(--gutter), (100% - var(--max)) / 2);
-    bottom: clamp(4rem, 9svh, 7rem);
+    bottom: var(--control-offset);
     width: clamp(25rem, 35vw, 31rem);
   }
   .showcase .controls button { min-height: 3.25rem; font-size: 1rem; }
   .showcase .controls .square { width: 3.25rem; }
-  .showcase h1, .showcase h2 { font-size: clamp(5rem, 7.25vw, 7rem); }
-  .showcase .cover-text p { margin-block: 1.75rem; }
+  .showcase h1, .showcase h2 { font-size: clamp(4.5rem, min(7.25vw, var(--cover-height) * .13), 7rem); }
+  .showcase .cover-text p { margin-block: clamp(1rem, 2.8svh, 1.75rem); }
   .article-cover .cover-inner { min-height: max(35rem, 68svh); padding-bottom: 3rem; }
   .article-cover.transhumanisme .cover-inner {
     display: grid;
@@ -704,6 +707,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .showcase::after, .article-cover::after, .footer::before {
+    background-image: url("../assets/circuit-separateur.svg#pulse");
+  }
   html, .slides { scroll-behavior: smooth; }
   .card .cover-image { transition: transform .45s ease-out; }
   .row .icon, .card span .icon, .action .icon { transition: transform .2s ease-out; }
