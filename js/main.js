@@ -1,0 +1,81 @@
+// Un seul menu déroulant à la fois, y compris au clavier.
+const menus = document.querySelectorAll(".masthead details");
+
+function closeMenus(except) {
+  for (const menu of menus) {
+    if (menu !== except) menu.open = false;
+  }
+}
+
+for (const menu of menus) {
+  menu.addEventListener("toggle", () => {
+    if (menu.open) closeMenus(menu);
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".masthead summary")) closeMenus();
+});
+
+document.addEventListener("focusin", (event) => {
+  closeMenus(event.target.closest("details"));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    const menu = document.querySelector(".masthead details[open]");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  }
+});
+
+// Le défilement natif permet aussi de parcourir les images au doigt.
+for (const gallery of document.querySelectorAll(".gallery")) {
+  const track = gallery.querySelector(".slides");
+  const controls = gallery.querySelector(".controls");
+  const choices = controls.querySelectorAll(".pick");
+  const counter = controls.querySelector("[aria-live]");
+  const count = track.children.length;
+  let index = 0;
+
+  function display(number) {
+    const next = (number + count) % count;
+    track.scrollTo({ left: next * track.clientWidth });
+  }
+
+  function update() {
+    index = Math.round(track.scrollLeft / track.clientWidth);
+    index = Math.max(0, Math.min(count - 1, index));
+    if (counter) {
+      const current = String(index + 1).padStart(2, "0");
+      counter.textContent = current + " / " + String(count).padStart(2, "0");
+    }
+    choices.forEach((choice, i) => {
+      choice.setAttribute("aria-pressed", String(i === index));
+    });
+  }
+
+  controls.hidden = false;
+  controls.querySelector(".prev").addEventListener("click", () => display(index - 1));
+  controls.querySelector(".next").addEventListener("click", () => display(index + 1));
+  choices.forEach((choice, i) => choice.addEventListener("click", () => display(i)));
+  track.addEventListener("scroll", update, { passive: true });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      display(index + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+  update();
+}
+
+// Démonstration locale. Aucune saisie ne quitte le navigateur.
+const contact = document.querySelector(".contact-form");
+if (contact) {
+  contact.addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.querySelector("dialog").showModal();
+  });
+}

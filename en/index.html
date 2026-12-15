@@ -22,8 +22,31 @@
         <span>CRITICAL REPORT / 01</span>
       </a>
       <nav class="quick-links" aria-label="Quick links">
-        <a href="index.html#articles">The report</a>
-        <a href="landmarks.html">Reference</a>
+        <details class="current">
+          <summary>The report</summary>
+          <div class="dropdown">
+            <a href="index.html#articles">All articles</a>
+            <a href="dystopia.html">Defining dystopia</a>
+            <a href="present.html">The present under pressure</a>
+            <a href="transhumanism.html">Understanding transhumanism</a>
+          </div>
+        </details>
+        <details>
+          <summary>Works</summary>
+          <div class="dropdown">
+            <a href="blade-runner.html">Blade Runner 2049</a>
+            <a href="neuromancer.html">Neuromancer</a>
+            <a href="blade-runner.html#gallery">Gallery</a>
+          </div>
+        </details>
+        <details>
+          <summary>Reference</summary>
+          <div class="dropdown">
+            <a href="landmarks.html#about">About the project</a>
+            <a href="landmarks.html#glossary">The glossary</a>
+            <a href="landmarks.html#projects">Other projects</a>
+          </div>
+        </details>
         <a href="contact.html">Contact</a>
       </nav>
       <nav class="languages" aria-label="Language">
@@ -53,15 +76,48 @@
     </div>
   </header>
   <main id="main">
-    <section class="cover home-cover" aria-labelledby="headline">
-      <img class="cover-image" src="../assets/images/night-city.webp" width="864" height="486" alt="" fetchpriority="high">
-      <div class="cover-inner wrap">
-        <p class="eyebrow">FICTION — TECHNOLOGY — SOCIETY</p>
-        <div class="cover-text">
-          <h1 id="headline">The techno-<br>capitalist<br>dystopia</h1>
-          <p>Augmented bodies.<br>Controlled freedoms.<br>What progress for what humanity?</p>
-          <a href="dystopia.html" class="action">Explore the report <img src="../assets/icons/arrow.svg" alt="" class="icon"></a>
+    <section class="showcase gallery" aria-label="Featured stories">
+      <div class="slides" tabindex="0" role="group" aria-label="Report highlights">
+        <div class="cover home-cover">
+          <img class="cover-image" src="../assets/images/night-city.webp" width="864" height="486" alt="" fetchpriority="high">
+          <div class="cover-inner wrap">
+            <p class="eyebrow">FICTION — TECHNOLOGY — SOCIETY</p>
+            <div class="cover-text">
+              <h1>The techno-<br>capitalist<br>dystopia</h1>
+              <p>Augmented bodies.<br>Controlled freedoms.<br>What progress for what humanity?</p>
+              <a href="dystopia.html" class="action">Explore the report <img src="../assets/icons/arrow.svg" alt="" class="icon"></a>
+            </div>
+          </div>
         </div>
+        <div class="cover cinema">
+          <img class="cover-image" src="../assets/images/blade-runner-2049.webp" width="768" height="512" alt="" loading="lazy" decoding="async">
+          <div class="cover-inner wrap">
+            <p class="eyebrow">Denis Villeneuve · Film · 2017</p>
+            <div class="cover-text">
+              <h2>Blade Runner<br>2049</h2>
+              <p>From manufactured bodies to commercialised emotions, a film that questions the value of an existence.</p>
+              <a href="blade-runner.html" class="action">Read the film analysis <img src="../assets/icons/arrow.svg" alt="" class="icon"></a>
+            </div>
+          </div>
+        </div>
+        <div class="cover novel">
+          <img class="cover-image" src="../assets/images/neuromancer.webp" width="333" height="500" alt="" loading="lazy" decoding="async">
+          <div class="cover-inner wrap">
+            <p class="eyebrow">William Gibson · Novel · 1984</p>
+            <div class="cover-text">
+              <h2>Neuromancer</h2>
+              <p>Modified bodies, networks and private power: entering William Gibson’s cyberpunk novel.</p>
+              <a href="neuromancer.html" class="action">Read the novel analysis <img src="../assets/icons/arrow.svg" alt="" class="icon"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="pick" aria-pressed="true">Report</button>
+        <button type="button" class="pick" aria-pressed="false">Cinema</button>
+        <button type="button" class="pick" aria-pressed="false">Novel</button>
+        <button type="button" class="square prev" aria-label="Previous slide"><img src="../assets/icons/previous.svg" alt="" class="icon"></button>
+        <button type="button" class="square next" aria-label="Next slide"><img src="../assets/icons/next.svg" alt="" class="icon"></button>
       </div>
     </section>
 
