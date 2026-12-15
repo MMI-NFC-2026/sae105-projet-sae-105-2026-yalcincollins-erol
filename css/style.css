@@ -1,4 +1,4 @@
-/* CYBER — mise en page mobile, puis adaptation aux grands écrans */
+/* SONGBIRD — mise en page mobile, puis adaptation aux grands écrans */
 @font-face {
   font-family: Saira;
   src: url("../assets/fonts/saira.woff2") format("woff2");
@@ -11,6 +11,7 @@
   --black: #08090b;
   --surface: #131519;
   --paper: #f2f2ef;
+  --accent: #71ff35;
   --muted: #b8bbc2;
   --line: #45484f;
   --glass: rgb(16 19 23 / 81%);
@@ -39,7 +40,7 @@ summary::-webkit-details-marker { display: none; }
 [hidden] { display: none !important; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .icon { flex: none; }
-.logo { width: 7.6rem; height: auto; }
+.logo { width: 13.5rem; height: auto; }
 .sr-only, .skip:not(:focus) {
   position: absolute;
   width: 1px;
@@ -81,7 +82,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   flex: 0 0 1.125rem;
   height: .85em;
   margin-left: .1rem;
-  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px);
   transform: skew(-25deg);
 }
 .lead { font-size: clamp(1.12rem, 3vw, 1.38rem); line-height: 1.55; }
@@ -140,22 +141,26 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   z-index: -1;
   background: var(--glass);
   clip-path: var(--notch);
-  border-block: 1px solid rgb(242 242 239 / 55%);
+  border-block: 1px solid var(--accent);
   backdrop-filter: blur(14px);
 }
 .brand {
   display: grid;
-  gap: .12rem;
+  align-content: center;
+  min-height: 2.75rem;
+  gap: .5rem;
   margin-right: auto;
-  width: min(36vw, 8.4rem);
+  width: min(40vw, 13.5rem);
 }
 .brand span {
   color: var(--muted);
-  font-size: clamp(.49rem, 2.25vw, .625rem);
+  font-size: clamp(.55rem, 2.4vw, .68rem);
+  letter-spacing: .18em;
   white-space: nowrap;
 }
 .quick-links { display: none; }
 .languages { display: flex; }
+.menu summary, .languages a { border: 1px solid var(--accent); }
 .languages a {
   display: grid;
   place-items: center;
@@ -163,12 +168,11 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   min-height: 2.75rem;
   font-size: .88rem;
   font-weight: 650;
-  border: 1px solid var(--line);
 }
+.languages a + a { border-left: none; }
 .languages [aria-current], .menu[open] summary {
   background: var(--paper);
   color: var(--black);
-  border-color: var(--paper);
 }
 .menu summary .icon:last-child, .menu[open] summary .icon:first-of-type { display: none; }
 .menu[open] summary .icon:last-child { display: block; filter: brightness(0); }
@@ -178,7 +182,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   right: 0;
   background: rgb(8 9 11 / 95%);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--paper);
+  border-top: 4px solid var(--accent);
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 30px #0006;
 }
@@ -192,7 +196,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
 .menu-title { margin: .6rem 0 1rem; }
 .menu-panel small { font: .75rem monospace; margin-right: .4rem; color: var(--muted); }
 .menu-panel [aria-current] { font-weight: 750; }
-.menu-panel [aria-current]::before { content: ""; height: 1px; width: 1rem; background: var(--paper); }
+.menu-panel [aria-current]::before { content: ""; height: 1px; width: 1rem; background: var(--accent); }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; color: var(--muted); }
 
@@ -228,8 +232,8 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
 }
 .controls span, .pick[aria-pressed="true"] { background: var(--paper); color: var(--black); }
 .controls span { min-width: 6rem; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
-.controls .square { border: 0; border-left: 1px solid var(--line); }
-.controls .square:last-child { border-right: 1px solid var(--line); }
+.controls .square { border: 0; border-left: 1px solid var(--accent); }
+.controls .square:last-child { border-right: 1px solid var(--accent); }
 .controls .square:focus-visible, .languages a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 .pick { flex: 1; padding-inline: .5rem; }
 .pick:focus-visible { outline: 2px dashed currentColor; outline-offset: -4px; }
@@ -509,7 +513,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 .footer .wrap { display: grid; gap: 2rem; align-items: start; }
 .footer .eyebrow { margin-top: 1rem; font-size: .66rem; }
 .footer .eyebrow::before { display: none; }
-.identity a { display: inline-block; }
+.identity a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .credits { color: var(--muted); font-size: .84rem; }
 .credits p + p { margin-top: .85rem; }
 .credits a { text-decoration: underline; text-underline-offset: .25em; color: var(--paper); }
@@ -536,7 +540,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 @media (max-width: 23rem) {
   :root { --gutter: 1rem; }
   .bar { width: calc(100% - 1.25rem); padding-inline: .85rem .5rem; gap: .4rem; }
-  .brand { max-width: 6.8rem; }
+  .brand { max-width: 8.4rem; }
   .menu-panel { padding: 1.2rem; }
   .eyebrow { font-size: .65rem; }
   .pick { padding-inline: .25rem; }
@@ -583,8 +587,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 @media (min-width: 57rem) {
   .menu { display: none; }
   .bar { padding: 0 0 0 1.65rem; gap: 1rem; }
-  .brand { margin-block: .6rem; }
-  .logo { width: 8.25rem; }
+  .brand { width: clamp(11rem, 17vw, 13.5rem); }
   .quick-links, .languages { display: flex; align-self: stretch; }
   .quick-links details { position: relative; }
   .quick-links summary, .quick-links > a {
@@ -627,9 +630,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
     text-transform: uppercase;
   }
   .dropdown a::before { content: ""; height: 1px; width: 1.1rem; }
-  .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
+  .dropdown a:hover::before, .dropdown [aria-current]::before { background: var(--accent); }
   .languages a { width: 3.4rem; border-block: 0; }
-  .languages [aria-current] { background: var(--surface); color: var(--paper); box-shadow: inset 0 -4px var(--paper); border-color: var(--line); }
+  .languages [aria-current] { background: var(--surface); color: var(--paper); box-shadow: inset 0 -4px var(--accent); }
   .languages a:not([aria-current]) { color: var(--muted); }
   .showcase .cover-inner {
     min-height: clamp(46rem, 95svh, 65rem);
