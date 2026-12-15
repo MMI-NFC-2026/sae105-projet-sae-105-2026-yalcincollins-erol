@@ -19,7 +19,7 @@
   --gutter: clamp(1rem, 6.1vw, 5rem);
   --max: 76rem;
   --notch: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
-  --divider-height: clamp(1.25rem, 3.8vw, 4rem);
+  --divider-height: min(16vw, clamp(4rem, 6vw, 7rem));
 }
 
 * { box-sizing: border-box; }
@@ -496,21 +496,20 @@ dialog {
 dialog::backdrop { background: #000c; }
 dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
-/* Le tracé noir découpe le haut du bandeau, qui suit la couleur du site. */
+/* Le circuit occupe toute la largeur, y compris au-dessus du pied de page. */
 .showcase, .article-cover { margin-bottom: var(--divider-height); }
 .showcase::after, .article-cover::after, .footer::before {
   content: "";
   display: block;
-  background: var(--accent) url("../assets/separateur.svg") no-repeat top / 100% clamp(1rem, 2.9vw, 3rem);
+  height: var(--divider-height);
+  background: var(--black) url("../assets/separateur.svg") no-repeat center / 100% 100%;
   pointer-events: none;
 }
 .showcase::after, .article-cover::after {
   position: absolute;
   inset: 100% 0 auto;
-  height: var(--divider-height);
 }
 .footer::before {
-  height: clamp(2rem, 7.67vw, 5rem);
   margin-bottom: 2.4rem;
 }
 
