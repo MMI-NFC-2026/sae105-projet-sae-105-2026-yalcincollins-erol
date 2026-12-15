@@ -345,6 +345,9 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
   overflow: hidden;
 }
 .card::before { background: linear-gradient(#000c, #0006 23%, #000d 57%, #000f); }
+/* Recadrer la voiture sous le libellé en retirant le grand vide noir de la photo. */
+.card[href="present.html"] .cover-image { top: -43%; object-position: 55% center; }
+.card[href="present.html"]::before { background: linear-gradient(#000b, #0007 22%, #000 57%); }
 .card .icon { filter: none; }
 .card p { color: var(--text); }
 .card .eyebrow { margin-bottom: auto; }
