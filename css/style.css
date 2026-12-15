@@ -3,6 +3,7 @@
   font-family: Saira;
   src: url("../assets/fonts/saira.woff2") format("woff2");
   font-weight: 100 900;
+  font-stretch: 50% 125%;
   font-display: swap;
 }
 
@@ -25,7 +26,7 @@ body, h1, h2, h3, p, dl, dd, ol, figure, blockquote { margin: 0; }
 body {
   background: var(--black);
   color: var(--paper);
-  font: 400 1rem/1.625 Saira, sans-serif;
+  font: 310 1rem/1.6 Saira, sans-serif;
   overflow-wrap: anywhere;
 }
 ::selection { color: var(--black); background: var(--paper); }
@@ -58,16 +59,18 @@ summary::-webkit-details-marker { display: none; }
 }
 
 h1, h2, h3, .menu-title {
-  font-weight: 790;
-  line-height: 1.09;
-  letter-spacing: -.022em;
+  font-stretch: 62%;
+  font-weight: 610;
+  line-height: 1.08;
+  letter-spacing: .018em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.1rem, 9.5vw, 4.5rem); font-weight: 825; }
-h2, .menu-title { font-size: clamp(1.8rem, 7.5vw, 2.8rem); }
-h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
+h1 { font-size: clamp(2.3rem, 11vw, 4.75rem); }
+h2, .menu-title { font-size: clamp(2rem, 8.6vw, 3rem); }
+h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .eyebrow, .brand span, .motto {
-  font: 600 .72rem/1.45 Saira, sans-serif;
+  font: 440 .72rem/1.45 Saira, sans-serif;
   text-transform: uppercase;
   letter-spacing: .12em;
 }
@@ -95,7 +98,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   padding-block: .8rem;
   line-height: 1.35;
 }
-.row { font-size: .96rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+.row { font-size: 1rem; font-weight: 380; border-bottom: 1px solid var(--line); }
 .action {
   position: relative;
   width: 100%;
@@ -103,7 +106,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   color: var(--black);
   background: var(--paper);
   font-size: .94rem;
-  font-weight: 750;
+  font-weight: 510;
   letter-spacing: .035em;
   text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
@@ -167,7 +170,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   min-width: 2.75rem;
   min-height: 2.75rem;
   font-size: .88rem;
-  font-weight: 650;
+  font-weight: 500;
 }
 .languages a + a { border-left: none; }
 .languages [aria-current], .menu[open] summary {
@@ -195,7 +198,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
 }
 .menu-title { margin: .6rem 0 1rem; }
 .menu-panel small { font: .75rem monospace; margin-right: .4rem; color: var(--muted); }
-.menu-panel [aria-current] { font-weight: 750; }
+.menu-panel [aria-current] { font-weight: 560; }
 .menu-panel [aria-current]::before { content: ""; height: 1px; width: 1rem; background: var(--accent); }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; color: var(--muted); }
@@ -226,7 +229,7 @@ h3 { font-size: clamp(1.45rem, 6vw, 1.9rem); }
   place-items: center;
   min-height: 2.9rem;
   font-size: .85rem;
-  font-weight: 650;
+  font-weight: 460;
   line-height: 1.2;
   text-transform: uppercase;
 }
@@ -253,7 +256,7 @@ figcaption, .byline, .timeline small {
   font-size: .85rem;
   line-height: 1.45;
 }
-figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); font-size: 1.25rem; }
+figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); font-size: 1.25rem; font-weight: 500; }
 
 /* Une et couvertures d’articles */
 .cover, .card, .trailer a { isolation: isolate; position: relative; background: var(--surface); }
@@ -290,19 +293,15 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
 }
 .home-cover .cover-image { object-position: 76% center; }
 .showcase .cover::before {
-  background: linear-gradient(180deg, #08090b8c 0%, #08090b17 29%, #08090b80 48%, #08090bd9 77%, #08090bf5 100%);
+  background: linear-gradient(90deg, #08090b68, transparent 78%),
+              linear-gradient(180deg, #08090b8c, #08090b29 25%, #08090b80 45%, #08090bd9 77%, #08090bf5);
 }
 .novel .cover-image, .neuromancer .cover-image { filter: saturate(.58) brightness(.77); }
 .showcase .cover-text { width: 100%; }
 .showcase h1, .showcase h2 {
-  text-transform: uppercase;
-  font-size: clamp(2.35rem, 12.35vw, 5.85rem);
-  font-weight: 865;
-  letter-spacing: -.021em;
-  line-height: .96;
+  font-size: clamp(2.7rem, 14.75vw, 6rem);
+  line-height: .98;
 }
-.showcase .novel h2 { font-size: clamp(2rem, 10.1vw, 5.55rem); }
-.showcase .cinema h2 { font-size: clamp(2.1rem, 11vw, 5.85rem); }
 .showcase .cover-text p {
   margin-block: 1.35rem 1.65rem;
   max-width: 27rem;
@@ -346,7 +345,7 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
   display: flex;
   align-items: center;
   gap: .7rem;
-  font-weight: 680;
+  font-weight: 500;
   font-size: .9rem;
   margin-top: .2rem;
 }
@@ -410,7 +409,7 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
 }
 .pull-quote p:last-child, blockquote {
   font-size: clamp(1.35rem, 5.7vw, 2rem);
-  font-weight: 660;
+  font-weight: 450;
   line-height: 1.28;
   letter-spacing: -.02em;
 }
@@ -447,10 +446,10 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
   background: var(--paper);
   color: var(--black);
   font-size: 1.1rem;
-  font-weight: 750;
+  font-weight: 530;
   clip-path: var(--notch);
 }
-.timeline h3 { margin-bottom: .6rem; font-size: 1.38rem; }
+.timeline h3 { margin-bottom: .6rem; font-size: 1.55rem; }
 .trailer a { display: grid; place-items: center; aspect-ratio: 16 / 9; }
 .trailer a::before { background: #08090b70; }
 .trailer span {
@@ -459,7 +458,7 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
   gap: .75rem;
   padding: .8rem 1.3rem;
   background: var(--glass);
-  font-weight: 650;
+  font-weight: 460;
   clip-path: var(--notch);
 }
 
@@ -467,15 +466,15 @@ figcaption strong { display: block; margin-bottom: .15rem; color: var(--paper); 
 .contact, .reference { padding-block: 8.5rem 3.5rem; }
 .page-intro h1 { margin-block: 1.5rem; }
 .page-intro nav, dl { margin-top: 2rem; }
-dt { font-size: 1.38rem; font-weight: 720; line-height: 1.25; }
+dt { font-size: 1.38rem; font-weight: 500; line-height: 1.25; }
 dd { margin-block: .65rem 1.5rem; color: var(--muted); padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 dd:last-child { border: none; padding: 0; }
-.address { display: inline-flex; gap: .5rem; align-items: center; font-weight: 600; min-height: 2.8rem; margin-top: .8rem; }
+.address { display: inline-flex; gap: .5rem; align-items: center; font-weight: 430; min-height: 2.8rem; margin-top: .8rem; }
 .contact { display: grid; max-width: 42rem; gap: 2rem; }
 .contact-form label {
   display: block;
   font-size: .83rem;
-  font-weight: 650;
+  font-weight: 460;
   text-transform: uppercase;
   letter-spacing: .06em;
   margin-block: 1.5rem .5rem;
@@ -523,7 +522,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   align-items: center;
   width: fit-content;
   min-height: 2.75rem;
-  font-weight: 650;
+  font-weight: 460;
   font-size: .85rem;
 }
 .to-top .icon { transform: rotate(-90deg); }
@@ -597,7 +596,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
     height: 100%;
     padding-inline: clamp(.85rem, 1.8vw, 2rem);
     font-size: 1.05rem;
-    font-weight: 550;
+    font-weight: 400;
     text-transform: uppercase;
   }
   .quick-links summary::after {
@@ -626,7 +625,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
     align-items: center;
     gap: .8rem;
     padding: .8rem 1.6rem .8rem 0;
-    font-weight: 500;
+    font-weight: 390;
     text-transform: uppercase;
   }
   .dropdown a::before { content: ""; height: 1px; width: 1.1rem; }
