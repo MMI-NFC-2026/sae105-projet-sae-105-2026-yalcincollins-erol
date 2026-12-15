@@ -92,6 +92,42 @@
         </div>
       </header>
 
+      <svg class="divider" aria-hidden="true">
+        <g id="circuit">
+          <svg viewBox="0 0 600 100" overflow="visible">
+            <path class="divider-bus" d="M-3000 50H249l20-20h18M313 70h18l20-20H3600"/>
+            <path class="divider-wire" d="M-3000 30H220l18-18h32M-3000 70H229l16 16h34M229 70l20-20h38M261 86l16-16h10
+              M313 30h10l16-16h31M313 50h38l20-20H3600M331 70l18 18h32M362 88l18-18H3600"/>
+            <path fill="currentColor" d="M279 26h26v8h-26zM266 46h26v8h-26zM279 66h26v8h-26zM312 26h22v8h-22zM300 46h26v8h-26zM312 66h22v8h-22z"/>
+            <path class="divider-pins" d="M270 12h0M279 86h0M370 14h0M381 88h0"/>
+          </svg>
+          <svg class="divider-branches" width="50%" viewBox="0 0 600 100">
+            <g id="branch">
+              <path class="divider-wire" d="M248 14h30l16 16M311 14l16 16M344 14l16 16M260 70l16 16h91M312 86l16-16M254 8a8.5 8.5 0 1 0 0 12"/>
+              <path class="divider-pins" d="M248 14h0M311 14h0M344 14h0M367 86h0"/>
+            </g>
+          </svg>
+          <svg class="divider-branches" x="50%" width="50%" viewBox="0 0 600 100">
+            <use href="#branch" transform="rotate(180 300 50)"/>
+          </svg>
+          <svg viewBox="0 0 600 100" preserveAspectRatio="xMinYMid">
+            <rect width="195" height="100" fill="black"/>
+            <path class="divider-bus" d="M-2 60h52l22-22h51l12 12h61"/>
+            <path class="divider-wire" d="M-2 30h50l8 8h16M-2 80h64l26-26h16M72 38l-22-22H29M100 38l22-22h37M196 30h-24l-20 20
+              M196 70h-31l-16 16H80L68 74M165 70h-33l-10-10M35 10a8.5 8.5 0 1 0 0 12M153 22a8.5 8.5 0 1 0 0-12"/>
+            <path class="divider-pins" d="M29 16h0M104 54h0M159 16h0M122 60h0M80 86h0"/>
+          </svg>
+          <svg viewBox="0 0 600 100" preserveAspectRatio="xMaxYMid">
+            <rect x="405" width="195" height="100" fill="black"/>
+            <path class="divider-bus" d="M404 50h68l16 16h38l22-22h54"/>
+            <path class="divider-wire" d="M404 30h28l-16-16M432 30h40l18 18h35M453 30l16-16h25M404 70h36l14 14h39M440 70h23l9-9
+              M526 66l18 18h27M548 44l-24-24h-11M540 36l18-18h44M602 67h-34l-12-12h-19
+              M487 90a8.5 8.5 0 1 0 0-12M565 90a8.5 8.5 0 1 0 0-12M519 14a8.5 8.5 0 1 0 0 12"/>
+            <path class="divider-pins" d="M416 14h0M494 14h0M525 48h0M472 61h0M493 84h0M571 84h0M513 20h0"/>
+          </svg>
+        </g>
+      </svg>
+
       <div class="reading wrap">
         <p class="lead">Et si notre corps n’était plus une limite définitive ? Le transhumanisme envisage cette possibilité. Le cyberpunk en explore les conséquences sociales les plus inquiétantes.</p>
         <nav class="contents" aria-label="DANS CET ARTICLE">
@@ -218,6 +254,9 @@
     </article>
   </main>
   <footer class="footer">
+    <svg class="divider" aria-hidden="true">
+      <use href="#circuit"/>
+    </svg>
     <div class="wrap">
       <div class="identity">
         <a href="index.html"><img src="../assets/songbird.png" alt="SONGBIRD" class="logo" width="445" height="48"></a>

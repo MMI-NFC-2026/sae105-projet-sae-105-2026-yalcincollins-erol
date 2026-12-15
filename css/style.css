@@ -21,7 +21,6 @@
   --notch: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
   --divider-height: min(16vw, clamp(4rem, 6vw, 7rem));
   --cover-height: calc(100svh - var(--divider-height));
-  --circuit: url("../assets/circuit-separateur.svg");
   --traces: url("../assets/circuit-pistes.svg");
   --chip: url("../assets/circuit-puce.svg");
   --duo: url("../assets/circuit-duo.svg");
@@ -513,22 +512,30 @@ dialog {
 dialog::backdrop { background: #000c; }
 dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
-/* Le circuit occupe toute la largeur, y compris au-dessus du pied de page. */
-.showcase, .article-cover { margin-bottom: var(--divider-height); }
-.showcase::after, .article-cover::after, .footer::before {
-  content: "";
+/* Le tracé se trouve dans la page. Ses deux extrémités suivent les bords. */
+.divider {
   display: block;
+  width: 100%;
   height: var(--divider-height);
-  background: var(--black) var(--circuit) no-repeat center / 100% 100%;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--accent);
+  fill: none;
   pointer-events: none;
 }
-.showcase::after, .article-cover::after {
-  position: absolute;
-  inset: 100% 0 auto;
+/* Les classes simples s'appliquent aussi aux copies SVG faites avec <use>. */
+.divider-wire, .divider-bus, .divider-pins {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
-.footer::before {
-  margin-bottom: 2.4rem;
+.divider-bus { stroke-width: 4; }
+.divider-pins { stroke-width: 7.6; stroke-linecap: round; }
+.divider-branches { display: none; }
+@media (min-width: 48.01rem) {
+  .divider-branches { display: block; }
 }
+.footer .divider { margin-bottom: 2.4rem; }
 
 /* Les circuits restent derrière le contenu et ne captent aucun geste. */
 .intro, .chapter, .contact .page-intro, .footer {
@@ -801,10 +808,19 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro::after, .footer::after { content: none; }
 }
 
+@keyframes signal {
+  from { stroke-width: 1.6; opacity: .6; }
+  to { stroke-width: 3.2; opacity: 1; stroke: #f6120c; }
+}
+@keyframes courant {
+  from { stroke-width: 3; stroke: #b30000; }
+  to { stroke-width: 5.3; stroke: #ff4235; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
+  .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
   :root {
-    --circuit: url("../assets/circuit-separateur.svg#pulse");
     --traces: url("../assets/circuit-pistes.svg#pulse");
     --chip: url("../assets/circuit-puce.svg#pulse");
     --duo: url("../assets/circuit-duo.svg#pulse");
