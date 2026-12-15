@@ -2,7 +2,7 @@
   <style>
     @keyframes signal {
       from { opacity: .48; stroke-width: 1.7; }
-      to { opacity: 1; stroke-width: 4; }
+      to { opacity: 1; stroke-width: 4.3; stroke: #f6120c; }
     }
     :target .ligne { animation: signal 2.2s ease-in-out infinite alternate; }
     :target .retour { animation-delay: -2.2s; }

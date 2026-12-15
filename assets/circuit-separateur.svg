@@ -5,11 +5,11 @@
     .pad { fill: currentColor; }
     @keyframes signal {
       from { stroke-width: 1.6; opacity: .6; }
-      to { stroke-width: 3; opacity: 1; }
+      to { stroke-width: 3.2; opacity: 1; stroke: #f6120c; }
     }
     @keyframes courant {
       from { stroke-width: 3; stroke: #b30000; }
-      to { stroke-width: 5; stroke: #ff3628; }
+      to { stroke-width: 5.3; stroke: #ff4235; }
     }
     @media (prefers-reduced-motion: no-preference) {
       :target .track { animation: signal 2.4s ease-in-out infinite alternate; }
