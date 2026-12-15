@@ -12,7 +12,6 @@
   --black: #000;
   --surface: #08090b;
   --text: #fff;
-  --wine: #230306;
   --accent: #e80000;
   --fill: var(--accent);
   --line: #672020;
@@ -289,8 +288,8 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .home-cover .cover-image { object-position: 76% center; }
 /* Sur mobile, laisser apparaître la photo en haut à droite du titre. */
 .cover::before {
-  background: linear-gradient(90deg, var(--wine), #230306b3 30%, transparent 90%),
-              linear-gradient(#0006, #0002 27%, #160204a8 53%, #100103ed 80%, #000);
+  background: linear-gradient(90deg, var(--black), #000000b3 30%, transparent 90%),
+              linear-gradient(#0006, #0002 27%, #000000a8 53%, #000000ed 80%, #000);
 }
 .novel .cover-image, .neuromancer .cover-image { filter: saturate(.58) brightness(.77); }
 .showcase .cover-text { width: 100%; }
@@ -572,7 +571,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .cover-inner, .showcase .cover-inner { padding-top: 9.5rem; }
   .showcase .cover-inner { min-height: clamp(52rem, 93svh, 64rem); }
   .cover::before {
-    background: linear-gradient(90deg, var(--wine) 32%, #230306df 42%, #23030666 55%, transparent 72%),
+    background: linear-gradient(90deg, var(--black) 32%, #000000df 42%, #0006 55%, transparent 72%),
                 linear-gradient(#0002 48%, #000c);
   }
   .showcase .cover-image { object-position: 70% center; }
