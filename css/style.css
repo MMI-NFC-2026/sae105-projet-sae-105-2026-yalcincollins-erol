@@ -517,8 +517,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 /* Pied de page */
 .footer {
   padding-bottom: 2.4rem;
-  background: var(--black);
+  background: var(--accent);
 }
+.footer .logo { filter: brightness(0); }
 .footer .wrap { display: grid; gap: 2rem; align-items: start; }
 .footer .eyebrow { margin-top: 1rem; font-size: .66rem; }
 .footer .eyebrow::before { display: none; }
@@ -690,6 +691,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 @media (prefers-contrast: more) {
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
+  .footer { color: var(--black); --line: currentColor; }
+  .footer .icon { filter: brightness(0); }
+  .footer :focus-visible { outline-color: currentColor; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
