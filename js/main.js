@@ -38,19 +38,25 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   const choices = controls.querySelectorAll(".pick");
   const counter = controls.querySelector("[aria-live]");
   const count = track.children.length;
+  if (count < 2) continue;
   let index = -1;
+
+  // La distance entre deux diapositives inclut l’espace entre les images.
+  function slideStep() {
+    return (track.scrollWidth - track.clientWidth) / (count - 1);
+  }
 
   function display(number) {
     const next = (number + count) % count;
     // Au passage de la dernière image à la première, éviter de tout faire défiler.
     track.scrollTo({
-      left: next * track.getBoundingClientRect().width,
+      left: next * slideStep(),
       behavior: Math.abs(index - next) > 1 ? "instant" : "auto"
     });
   }
 
   function update() {
-    const position = Math.round(track.scrollLeft / track.getBoundingClientRect().width);
+    const position = Math.round(track.scrollLeft / slideStep());
     if (position === index || position < 0 || position >= count) return;
     index = position;
     if (counter) {

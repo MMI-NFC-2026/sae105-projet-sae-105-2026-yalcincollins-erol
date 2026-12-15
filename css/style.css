@@ -153,6 +153,12 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   margin-right: auto;
   width: min(40vw, 13.5rem);
 }
+.brand[aria-current] {
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
 .brand span {
   font-size: clamp(.55rem, 2.4vw, .68rem);
   letter-spacing: .18em;
@@ -211,6 +217,8 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .slides::-webkit-scrollbar { display: none; }
 .slides:focus-visible { outline-offset: -4px; }
 .slides > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+/* L’écart évite qu’un pixel de la photo suivante déborde à certains niveaux de zoom. */
+.gallery:not(.showcase) .slides { gap: .75rem; }
 .controls {
   margin-top: 1.25rem;
   width: max-content;
