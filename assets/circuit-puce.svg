@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pulse" viewBox="200 22 370 1070" color="#e80000" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+  <style>
+    @keyframes signal {
+      from { opacity: .46; stroke-width: 1.8; }
+      to { opacity: 1; stroke-width: 4; }
+    }
+    :target .ligne { animation: signal 3s ease-in-out infinite alternate; }
+    :target .retour { animation-delay: -3s; }
+    :target .milieu { animation-delay: -1.5s; }
+  </style>
+  <defs>
+    <circle id="point" r="3" fill="currentColor"/>
+    <circle id="borne" r="6"/>
+    <path id="broches" stroke-width="6" d="M325 484h-9m9 11h-9m9 11h-9m9 11h-9m9 11h-9m9 11h-9m9 11h-9"/>
+    <path id="grille" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 8" d="M0 0v34M7 0v34"/>
+    <path id="hexagone" d="M0-18l16 9V9L0 18l-16-9V-9Z"/>
+  </defs>
+  <g class="ligne">
+    <path d="M367 44v116h-18v42h-39v86l-9 9v179l24 8M385 71v106h-18v41h-39v89h-15v164l12 12
+      M290 282v209l35 4M230 412v25l27 7v73h68M234 460v68h91"/>
+    <use href="#borne" x="367" y="38"/>
+    <use href="#point" x="385" y="71"/>
+    <use href="#borne" x="290" y="276"/>
+    <use href="#borne" x="230" y="406"/>
+    <circle cx="234" cy="460" r="7" fill="currentColor"/>
+    <path d="M405 484h26l23-23h39v-28M405 506h37M405 528h37M405 517h43l19 34
+      M405 539l25 6v27M399 557v47l19 19v33"/>
+    <circle cx="493" cy="433" r="6" fill="currentColor"/>
+    <use href="#point" x="467" y="551"/>
+    <use href="#borne" x="430" y="578"/>
+    <use href="#point" x="418" y="656"/>
+  </g>
+  <g class="ligne retour">
+    <path d="M326 415v62M341 477v-78h-10M350 477v-95h-17v-26M362 477V335
+      M377 477V376m0-12v-36M393 477V304M393 400l23-23V272M416 333h19v-61M404 477v-30"/>
+    <use href="#point" x="326" y="415"/>
+    <use href="#point" x="331" y="399"/>
+    <circle cx="333" cy="351" r="5"/>
+    <use href="#borne" x="362" y="329"/>
+    <use href="#point" x="377" y="328"/>
+    <use href="#borne" x="377" y="370"/>
+    <use href="#point" x="393" y="304"/>
+    <use href="#borne" x="416" y="266"/>
+    <use href="#borne" x="435" y="266"/>
+    <use href="#borne" x="404" y="441"/>
+    <path d="M325 550h-12v54l-37 39M313 572h-10v25l-16 16M338 557v64l-62 62v97l-9 9v67
+      M267 834l-11 11v63M350 557v67l-56 61M328 646v27l-9 9M375 557v151"/>
+    <use href="#point" x="276" y="643"/>
+    <circle cx="285" cy="614" r="4"/>
+    <use href="#point" x="294" y="685"/>
+    <use href="#point" x="319" y="682"/>
+    <use href="#point" x="375" y="708"/>
+    <use href="#point" x="276" y="732"/>
+    <use href="#point" x="267" y="856"/>
+    <use href="#borne" x="256" y="914"/>
+  </g>
+  <g class="ligne milieu">
+    <path d="M325 506l-53-4v-74h-22v-52M325 539h-36M234 674v-62l10-10
+      M386 557v57l12 12v50M398 642l-11 11v38M362 557v321l17 18v62
+      M379 923l-19 19v128M362 775l-20 20v47M342 856v135M337 854l-10 10v97"/>
+    <use href="#borne" x="248" y="598"/>
+    <circle cx="234" cy="681" r="7" fill="currentColor"/>
+    <use href="#point" x="327" y="961"/>
+    <circle cx="342" cy="849" r="7"/>
+    <use href="#point" x="379" y="958"/>
+    <use href="#borne" x="360" y="1076"/>
+    <path d="M462 638v47l-38 38v121l-14-14V720l38-38v-52l12-12V558l-8-8v47l-10 10
+      M434 905V724l40-40V546l-11-18v-46l7-7h48l10 10h-50l-7 7v34l13 17v146l-39 39v107l17 20
+      M491 830l-27-27v-75l32-32V533l6-6h14M476 749v-19l35-35v-50m0-12v-12l8-8v-21l7-7h5"/>
+    <circle cx="462" cy="638" r="6" fill="currentColor"/>
+    <circle cx="462" cy="855" r="6" fill="currentColor"/>
+    <use href="#borne" x="438" y="612"/>
+    <use href="#borne" x="522" y="527"/>
+    <use href="#borne" x="537" y="585"/>
+    <use href="#borne" x="511" y="639"/>
+    <use href="#point" x="476" y="749"/>
+    <use href="#point" x="491" y="830"/>
+    <use href="#point" x="434" y="905"/>
+  </g>
+  <g transform="translate(365 517)">
+    <rect x="-40" y="-40" width="80" height="80" stroke-width="7"/>
+    <rect x="-32" y="-32" width="64" height="64"/>
+    <g transform="translate(-365 -517)"><use href="#broches"/></g>
+    <g transform="rotate(90) translate(-365 -517)"><use href="#broches"/></g>
+    <g transform="rotate(180) translate(-365 -517)"><use href="#broches"/></g>
+    <g transform="rotate(270) translate(-365 -517)"><use href="#broches"/></g>
+  </g>
+  <g stroke-width="8">
+    <path d="M349 235v12m0 7v12M250 370v16M284 539h16M429 506h16M429 528h16M398 666v16M387 683v16M342 976v27M360 1023v27"/>
+    <path stroke-width="5" stroke-dasharray="4 10" d="M211 559h56"/>
+  </g>
+  <use href="#grille" x="220" y="319"/>
+  <use href="#grille" x="247" y="303"/>
+  <use href="#grille" x="420" y="948"/>
+  <use href="#grille" x="451" y="948"/>
+  <use href="#hexagone" x="518" y="368" stroke-width="4"/>
+  <use href="#hexagone" x="542" y="438" fill="currentColor" opacity=".6"/>
+  <use href="#hexagone" x="331" y="710"/>
+  <use href="#hexagone" transform="translate(331 710) scale(.66)"/>
+  <path d="M331 728v31l-9 9M464 339v60M454 360h18m-18 10h18m-18 10h18"/>
+  <path stroke-width="13" stroke-linecap="round" stroke-dasharray=".1 22" d="M429 383v48"/>
+  <path stroke-width="18" stroke-dasharray="2 2" d="M385 725v127"/>
+</svg>

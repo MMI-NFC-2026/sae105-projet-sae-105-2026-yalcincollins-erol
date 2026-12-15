@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pulse" viewBox="0 158 574 418" fill="none" stroke="#e80000" stroke-width="4">
+  <style>
+    @keyframes signal {
+      from { opacity: .42; stroke-width: 2.5; }
+      to { opacity: 1; stroke-width: 6; }
+    }
+    :target .ligne { animation: signal 2.6s ease-in-out infinite alternate; }
+    :target .retour { animation-delay: -2.6s; }
+    :target .milieu { animation-delay: -1.3s; }
+  </style>
+  <path opacity=".5" stroke-width="2" d="M231 307l58-58h37l81-81M0 424h124l76 76h157l26 26h28"/>
+  <g class="ligne">
+    <path d="M0 308h87l66-66h46M0 399h124l85 85h177l72 72"/>
+    <circle cx="199" cy="242" r="6" fill="#e80000"/>
+    <circle cx="463" cy="561" r="7"/>
+  </g>
+  <g class="ligne retour">
+    <path d="M0 334h125l27-27h131l32-32h42l59-59M181 400l46 46h157l46-46h54"/>
+    <circle cx="421" cy="211" r="7"/>
+    <circle cx="176" cy="395" r="7"/>
+    <circle cx="484" cy="400" r="6" fill="#e80000"/>
+  </g>
+  <g class="ligne milieu">
+    <path d="M0 358h140l23-23h102l41 41h52l136-136h66"/>
+    <circle cx="560" cy="240" r="6" fill="#e80000"/>
+  </g>
+</svg>

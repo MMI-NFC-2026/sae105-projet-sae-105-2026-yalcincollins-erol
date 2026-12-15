@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="pulse" viewBox="40 112 656 320" color="#e80000" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+  <style>
+    @keyframes signal {
+      from { opacity: .48; stroke-width: 1.7; }
+      to { opacity: 1; stroke-width: 4; }
+    }
+    :target .ligne { animation: signal 2.2s ease-in-out infinite alternate; }
+    :target .retour { animation-delay: -2.2s; }
+    :target .milieu { animation-delay: -1.1s; }
+  </style>
+  <defs>
+    <path id="broches" stroke-width="5" d="M-30-34v-9m10 9v-9m10 9v-9m10 9v-9m10 9v-9m10 9v-9m10 9v-9"/>
+    <g id="puce">
+      <rect x="-35" y="-35" width="70" height="70" stroke-width="6"/>
+      <rect x="-29" y="-29" width="58" height="58"/>
+      <use href="#broches"/>
+      <use href="#broches" transform="rotate(90)"/>
+      <use href="#broches" transform="rotate(180)"/>
+      <use href="#broches" transform="rotate(270)"/>
+    </g>
+    <circle id="point" r="2" fill="currentColor"/>
+    <circle id="borne" r="5"/>
+    <path id="prise" d="M-8 0H8" stroke-width="8"/>
+  </defs>
+  <g class="ligne">
+    <path d="M60 271h57l9 6h77m10 0h19l10 10h113M60 290h90l11 11h17l14-14h44
+      M60 318h29l18-18h71M220 300h65l19-13M116 313h61l-12 13h-20
+      M158 338h14l17-17h43l13-13h110M178 321l14-14h41M218 321l13 0 14-13"/>
+    <use href="#prise" x="60" y="271"/>
+    <use href="#prise" x="60" y="290"/>
+    <use href="#prise" x="60" y="318"/>
+    <use href="#borne" x="208" y="277"/>
+    <use href="#point" x="116" y="313"/>
+    <use href="#point" x="145" y="326"/>
+    <use href="#point" x="158" y="338"/>
+    <path d="M465 185v-19l-18-18v-21M475 185v-23l-15-15M515 185v-21h21M530 220h33l10 10h44l19 11M530 230h48l28 28h20
+      M530 240h46l52 52h32M529 200h42l16-16h32M584 187l10 10h40"/>
+    <use href="#point" x="447" y="127"/>
+    <use href="#point" x="460" y="147"/>
+    <use href="#borne" x="541" y="164"/>
+    <use href="#point" x="636" y="241"/>
+    <use href="#point" x="626" y="258"/>
+    <use href="#point" x="660" y="292"/>
+    <use href="#prise" x="619" y="184"/>
+    <use href="#prise" x="634" y="197"/>
+  </g>
+  <g class="ligne retour">
+    <path d="M460 190h-59l-9-9H266l-20 14h-33M460 200H277l-9 6h-25M460 210h-69m-10 0h-39l-14 21h-29
+      M460 220H345l-12 21h-16M300 181h73l-6-6h-59M460 180h-58
+      M390 272v-30h-11v30M400 272v-41h60M410 272v-30h50M420 272v-21h40"/>
+    <use href="#borne" x="208" y="195"/>
+    <use href="#borne" x="386" y="210"/>
+    <use href="#point" x="243" y="206"/>
+    <circle cx="317" cy="241" r="4" fill="currentColor"/>
+    <circle cx="428" cy="168" r="6" fill="currentColor"/>
+    <path d="M192 336h53M264 344h30l7-7h54M286 349h24l10-12M355 327h-91
+      M355 317h-75M355 297h-37M355 277h-37M360 342v24h-27M370 342v34l-12 12v10
+      M380 342v35l-14 14v12M390 342v35l-16 16v24M400 342v47M420 342v32h34v-19h14"/>
+    <use href="#prise" x="318" y="277"/>
+    <use href="#prise" x="318" y="297"/>
+    <use href="#borne" x="275" y="317"/>
+    <use href="#borne" x="328" y="366"/>
+    <use href="#point" x="264" y="327"/>
+    <use href="#point" x="264" y="344"/>
+    <use href="#point" x="245" y="336"/>
+    <use href="#point" x="192" y="336"/>
+    <use href="#point" x="358" y="398"/>
+    <use href="#point" x="366" y="403"/>
+    <use href="#point" x="374" y="417"/>
+    <use href="#point" x="400" y="389"/>
+    <use href="#point" x="468" y="355"/>
+  </g>
+  <g class="ligne milieu">
+    <path d="M425 277h40v-22M425 287h50v-32M425 297h60v-42M425 307h70v-52
+      M425 317h75M505 312v-57M425 337h58M535 189h29l16-22h24M495 185v-30l22-21
+      M530 210h33l10 10h32l36 31h33M530 250h40l29 29M530 270h39l31 26M530 275h30l20 17
+      M203 272l-8-8h-56M434 337v27"/>
+    <use href="#point" x="139" y="264"/>
+    <use href="#point" x="434" y="364"/>
+    <use href="#point" x="483" y="337"/>
+    <use href="#point" x="517" y="134"/>
+    <use href="#point" x="580" y="292"/>
+    <use href="#point" x="600" y="296"/>
+    <use href="#point" x="599" y="279"/>
+    <use href="#point" x="604" y="167"/>
+    <use href="#borne" x="505" y="317"/>
+    <use href="#borne" x="679" y="251"/>
+  </g>
+  <use href="#puce" x="390" y="307"/>
+  <use href="#puce" x="495" y="220"/>
+  <path stroke-width="6" d="M485 169v-13M505 169v-13M299 231h7M515 279v16M360 247v17"/>
+</svg>

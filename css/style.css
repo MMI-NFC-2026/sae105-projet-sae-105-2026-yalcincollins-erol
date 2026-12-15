@@ -21,6 +21,10 @@
   --notch: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px);
   --divider-height: min(16vw, clamp(4rem, 6vw, 7rem));
   --cover-height: calc(100svh - var(--divider-height));
+  --circuit: url("../assets/circuit-separateur.svg");
+  --traces: url("../assets/circuit-pistes.svg");
+  --chip: url("../assets/circuit-puce.svg");
+  --duo: url("../assets/circuit-duo.svg");
 }
 
 * { box-sizing: border-box; }
@@ -511,7 +515,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   content: "";
   display: block;
   height: var(--divider-height);
-  background: var(--black) url("../assets/circuit-separateur.svg") no-repeat center / 100% 100%;
+  background: var(--black) var(--circuit) no-repeat center / 100% 100%;
   pointer-events: none;
 }
 .showcase::after, .article-cover::after {
@@ -520,6 +524,60 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 .footer::before {
   margin-bottom: 2.4rem;
+}
+
+/* Les circuits restent derrière le contenu et ne captent aucun geste. */
+.intro, .chapter, .contact .page-intro, .footer {
+  position: relative;
+  isolation: isolate;
+}
+.home-cover::after, .intro::after, .chapter:nth-of-type(odd)::before,
+.contact .page-intro::after, .footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: .27;
+}
+.home-cover::after {
+  inset: 20% auto 23% 0;
+  width: min(80%, 36rem);
+  background-image: var(--traces);
+  background-position: left center;
+}
+.intro::after, .contact .page-intro::after {
+  right: 0;
+  bottom: 1.5rem;
+  width: min(92%, 24rem);
+  aspect-ratio: 656 / 320;
+  background-image: var(--duo);
+}
+.chapter:nth-of-type(odd)::before {
+  top: 2rem;
+  bottom: 0;
+  right: clamp(-17rem, 50% - 48vw, 0px);
+  width: min(58%, 15rem);
+  background-image: var(--chip);
+  background-position: right center;
+}
+.chapter:nth-of-type(3)::before {
+  left: clamp(-23rem, 50% - 48vw, 0px);
+  right: auto;
+  width: min(90%, 28rem);
+  background-image: var(--duo);
+  background-position: left center;
+}
+.footer::after {
+  right: 0;
+  bottom: .5rem;
+  width: min(43%, 9rem);
+  aspect-ratio: 574 / 418;
+  background-image: var(--traces);
+  transform: scaleX(-1);
+  filter: brightness(0);
+  opacity: .72;
 }
 
 /* Pied de page */
@@ -680,6 +738,14 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .transhumanisme h1 { font-size: clamp(3rem, 5vw, 4.5rem); }
   .intro, .continue, .feature { display: grid; align-items: start; gap: 2rem 5rem; }
   .intro, .continue { grid-template-columns: 3fr 2fr; }
+  .intro h2 { grid-row: 2 / span 2; }
+  .intro::after, .contact .page-intro::after {
+    display: block;
+    position: static;
+    opacity: .8;
+  }
+  .intro::after { max-width: 19rem; }
+  .contact .page-intro::after { margin-top: 3rem; }
   .intro h2, .continue h2 { margin: 0; }
   .intro .eyebrow, .continue .eyebrow { grid-column: 1 / -1; }
   .intro p:last-child, .continue p:last-of-type { font-size: 1.18rem; }
@@ -696,6 +762,12 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro { max-width: 31rem; }
   .footer .wrap { grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem 5rem; }
   .footer nav { grid-row: auto; }
+  .footer::after { width: clamp(9.5rem, 24vw - 6rem, 16rem); }
+}
+
+@media (min-width: 76rem) {
+  .chapter:nth-of-type(odd)::before { opacity: .66; }
+  .chapter:nth-of-type(3)::before { width: min(21rem, 47vw - 50%); }
 }
 
 @media (prefers-contrast: more) {
@@ -704,11 +776,17 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer { color: var(--black); --line: currentColor; }
   .footer .icon { filter: brightness(0); }
   .footer :focus-visible { outline-color: currentColor; }
+  .home-cover::after, .intro::after, .chapter:nth-of-type(odd)::before,
+  .contact .page-intro::after, .footer::after { content: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .showcase::after, .article-cover::after, .footer::before {
-    background-image: url("../assets/circuit-separateur.svg#pulse");
+  /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
+  :root {
+    --circuit: url("../assets/circuit-separateur.svg#pulse");
+    --traces: url("../assets/circuit-pistes.svg#pulse");
+    --chip: url("../assets/circuit-puce.svg#pulse");
+    --duo: url("../assets/circuit-duo.svg#pulse");
   }
   html, .slides { scroll-behavior: smooth; }
   .card .cover-image { transition: transform .45s ease-out; }
