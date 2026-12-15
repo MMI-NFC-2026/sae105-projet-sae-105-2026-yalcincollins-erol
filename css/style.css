@@ -524,6 +524,14 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 .to-top .icon { transform: rotate(-90deg); }
 
+/* Laisser de la place aux barres du navigateur sur téléphone. */
+@media (max-width: 38.99rem) and (max-height: 45rem) {
+  .showcase .cover-inner { min-height: 41rem; padding-bottom: 6rem; }
+  .showcase .controls { bottom: 1.35rem; }
+  .menu-panel { padding-block: 1rem; }
+  .menu-panel .motto { display: none; }
+}
+
 /* Ajustements pour les mobiles étroits */
 @media (max-width: 23rem) {
   :root { --gutter: 1rem; }

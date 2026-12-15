@@ -38,22 +38,31 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   const choices = controls.querySelectorAll(".pick");
   const counter = controls.querySelector("[aria-live]");
   const count = track.children.length;
-  let index = 0;
+  let index = -1;
 
   function display(number) {
     const next = (number + count) % count;
-    track.scrollTo({ left: next * track.clientWidth });
+    // Au passage de la dernière image à la première, éviter de tout faire défiler.
+    track.scrollTo({
+      left: next * track.getBoundingClientRect().width,
+      behavior: Math.abs(index - next) > 1 ? "instant" : "auto"
+    });
   }
 
   function update() {
-    index = Math.round(track.scrollLeft / track.clientWidth);
-    index = Math.max(0, Math.min(count - 1, index));
+    const position = Math.round(track.scrollLeft / track.getBoundingClientRect().width);
+    if (position === index || position < 0 || position >= count) return;
+    index = position;
     if (counter) {
       const current = String(index + 1).padStart(2, "0");
       counter.textContent = current + " / " + String(count).padStart(2, "0");
     }
     choices.forEach((choice, i) => {
       choice.setAttribute("aria-pressed", String(i === index));
+    });
+    // La touche Tab doit atteindre le lien de la diapositive visible.
+    track.querySelectorAll(".action").forEach((link, i) => {
+      link.tabIndex = i === index ? 0 : -1;
     });
   }
 
@@ -65,6 +74,7 @@ for (const gallery of document.querySelectorAll(".gallery")) {
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
+      track.focus({ preventScroll: true });
       display(index + (event.key === "ArrowRight" ? 1 : -1));
     }
   });
