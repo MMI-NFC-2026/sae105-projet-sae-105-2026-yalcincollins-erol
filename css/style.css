@@ -293,10 +293,11 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .cover .eyebrow, .cover-text, .card { text-shadow: 0 1px 5px #000; }
 .cover-text { max-width: 51rem; }
 .cover-text .byline { margin-top: 1.25rem; }
+.showcase { --control-offset: clamp(2.5rem, 10svh - 1.5rem, 4rem); }
 .showcase .cover-inner {
   min-height: clamp(36rem, var(--cover-height), 55rem);
   height: 100%;
-  padding-bottom: 7.4rem;
+  padding-bottom: calc(var(--control-offset) + 4rem);
 }
 .home-cover .cover-image { object-position: 76% center; }
 /* Sur mobile, laisser apparaître la photo en haut à droite du titre. */
@@ -318,7 +319,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 }
 .showcase .controls {
   position: absolute;
-  bottom: 1.85rem;
+  bottom: var(--control-offset);
   inset-inline: 0;
   margin: auto;
   width: min(100% - 2 * var(--gutter), 30rem);
@@ -545,10 +546,12 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   opacity: .27;
 }
 .home-cover::after {
-  inset: 20% auto 23% 0;
-  width: min(80%, 36rem);
+  bottom: 0;
+  left: 0;
+  height: var(--control-offset);
+  aspect-ratio: 574 / 418;
   background-image: var(--traces);
-  background-position: left center;
+  opacity: .7;
 }
 .intro::after, .contact .page-intro::after {
   right: 0;
@@ -609,9 +612,8 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* Laisser de la place aux barres du navigateur sur téléphone. */
 @media (max-width: 38.99rem) and (max-height: 45rem) {
-  .showcase .cover-inner { padding-block: 6.75rem 6rem; gap: 1.25rem; }
+  .showcase .cover-inner { padding-top: 6.75rem; gap: 1.25rem; }
   .showcase h1, .showcase h2 { font-size: min(14.75vw, 3.25rem); }
-  .showcase .controls { bottom: 1.35rem; }
   .menu-panel { padding-block: 1rem; }
   .menu-panel .motto { display: none; }
 }
@@ -636,7 +638,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .showcase .controls {
     right: auto;
     left: max(var(--gutter), (100% - var(--max)) / 2);
-    bottom: 2rem;
     width: 25rem;
   }
   .showcase .action { width: 22rem; }
@@ -713,6 +714,10 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .languages a { width: 3.4rem; border-block: 0; }
   .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
   .showcase { --control-offset: clamp(2.25rem, 7svh, 7rem); }
+  .home-cover::after {
+    width: clamp(6rem, (100% - var(--max)) / 2 - .5rem, 16rem);
+    height: auto;
+  }
   .showcase .cover-inner {
     min-height: clamp(38rem, var(--cover-height), 65rem);
     padding-block: clamp(7.5rem, 16svh, 9.5rem) var(--control-offset);
@@ -720,7 +725,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .showcase .controls {
     left: auto;
     right: max(var(--gutter), (100% - var(--max)) / 2);
-    bottom: var(--control-offset);
     width: clamp(25rem, 35vw, 31rem);
   }
   .showcase .controls button { min-height: 3.25rem; font-size: 1rem; }
