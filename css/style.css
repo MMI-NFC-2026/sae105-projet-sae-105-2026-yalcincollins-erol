@@ -335,7 +335,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .card .icon { filter: none; }
 .card .eyebrow { margin-bottom: auto; }
 .card h3 { margin-top: 2rem; }
-.card p:not(.eyebrow) { line-height: 1.5; font-size: .96rem; }
+.card p:not(.eyebrow) { color: var(--text); line-height: 1.5; font-size: .96rem; }
 .card > span {
   display: flex;
   align-items: center;
