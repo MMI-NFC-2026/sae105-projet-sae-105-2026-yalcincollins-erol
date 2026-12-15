@@ -293,8 +293,12 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .cover-text { max-width: 51rem; }
 .cover-text .byline { margin-top: 1.25rem; }
 .showcase {
-  --control-offset: clamp(5rem, 20svh - 3rem, 8rem);
+  --control-offset: clamp(10rem, 40svh - 6rem, 16rem);
   --trace-gap: 1.5rem;
+  --trace-width: calc(var(--control-offset) * 574 / 418);
+  --trace-inset: min(0px, 50% - var(--trace-width));
+  isolation: isolate;
+  overflow: clip;
 }
 .showcase .cover { padding-bottom: var(--trace-gap); }
 .showcase .cover-inner {
@@ -546,7 +550,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   position: relative;
   isolation: isolate;
 }
-.home-cover .cover-inner::before, .home-cover .cover-inner::after,
 .intro::after, .chapter:nth-of-type(odd)::before,
 .contact .page-intro::after, .footer::after {
   content: "";
@@ -557,17 +560,20 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-size: contain;
   opacity: .27;
 }
-/* Le circuit de droite descend un peu plus bas que celui de gauche. */
-.home-cover { overflow: clip; --trace-inset: 0px; }
-.home-cover .cover-inner::before, .home-cover .cover-inner::after {
+/* La paire reste en place pendant le défilement des trois couvertures. */
+.showcase::before, .showcase::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
   bottom: 0;
-  height: var(--control-offset);
+  width: var(--trace-width);
   aspect-ratio: 574 / 418;
-  background-image: var(--traces);
-  opacity: .7;
+  background: var(--traces) center / contain no-repeat;
+  opacity: .4;
 }
-.home-cover .cover-inner::before { left: var(--trace-inset); bottom: .625rem; }
-.home-cover .cover-inner::after { right: var(--trace-inset); transform: rotate(180deg); }
+.showcase::before { left: var(--trace-inset); bottom: .625rem; }
+.showcase::after { right: var(--trace-inset); transform: rotate(180deg); }
 .intro::after, .contact .page-intro::after {
   right: 0;
   bottom: 1.5rem;
@@ -729,7 +735,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
   .languages a { width: 3.4rem; border-block: 0; }
   .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
-  .showcase { --control-offset: 8.75rem; }
+  .showcase { --control-offset: 17.5rem; }
   .showcase .cover-inner {
     min-height: clamp(38rem, var(--cover-height), 65rem);
     padding-block: clamp(7.5rem, 16svh, 9.5rem) var(--control-offset);
@@ -791,14 +797,10 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* Garder les extrémités des grands circuits dans les marges du titre. */
 @media (min-width: 90rem) {
-  .showcase { --control-offset: clamp(4rem, 8svh, 7rem); }
-  .home-cover {
-    --trace-width: min(100% - var(--max) - 1rem, 32rem);
+  .showcase {
+    --control-offset: clamp(4rem, 8svh, 7rem);
+    --trace-width: min(2 * (100% - var(--max) - 1rem), 64rem);
     --trace-inset: min(0px, (100% - var(--max)) / 2 - var(--trace-width) - 1rem);
-  }
-  .home-cover .cover-inner::before, .home-cover .cover-inner::after {
-    width: var(--trace-width);
-    height: auto;
   }
 }
 
@@ -808,7 +810,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer { color: var(--black); --line: currentColor; }
   .footer .icon { filter: brightness(0); }
   .footer :focus-visible { outline-color: currentColor; }
-  .home-cover .cover-inner::before, .home-cover .cover-inner::after,
+  .showcase::before, .showcase::after,
   .intro::after, .chapter:nth-of-type(odd)::before,
   .contact .page-intro::after, .footer::after { content: none; }
 }
