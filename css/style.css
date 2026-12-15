@@ -293,7 +293,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .cover .eyebrow, .cover-text, .card { text-shadow: 0 1px 5px #000; }
 .cover-text { max-width: 51rem; }
 .cover-text .byline { margin-top: 1.25rem; }
-.showcase { --control-offset: clamp(2.5rem, 10svh - 1.5rem, 4rem); }
+.showcase { --control-offset: clamp(5rem, 20svh - 3rem, 8rem); }
 .showcase .cover-inner {
   min-height: clamp(36rem, var(--cover-height), 55rem);
   height: 100%;
@@ -535,7 +535,8 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   position: relative;
   isolation: isolate;
 }
-.home-cover::after, .intro::after, .chapter:nth-of-type(odd)::before,
+.home-cover .cover-inner::before, .home-cover .cover-inner::after,
+.intro::after, .chapter:nth-of-type(odd)::before,
 .contact .page-intro::after, .footer::after {
   content: "";
   position: absolute;
@@ -545,14 +546,17 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-size: contain;
   opacity: .27;
 }
-.home-cover::after {
+/* Les deux pistes se placent dans l'espace réservé sous les commandes. */
+.home-cover { overflow: clip; --trace-inset: 0px; }
+.home-cover .cover-inner::before, .home-cover .cover-inner::after {
   bottom: 0;
-  left: 0;
   height: var(--control-offset);
   aspect-ratio: 574 / 418;
   background-image: var(--traces);
   opacity: .7;
 }
+.home-cover .cover-inner::before { left: var(--trace-inset); }
+.home-cover .cover-inner::after { right: var(--trace-inset); transform: rotate(180deg); }
 .intro::after, .contact .page-intro::after {
   right: 0;
   bottom: 1.5rem;
@@ -612,8 +616,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* Laisser de la place aux barres du navigateur sur téléphone. */
 @media (max-width: 38.99rem) and (max-height: 45rem) {
-  .showcase .cover-inner { padding-top: 6.75rem; gap: 1.25rem; }
-  .showcase h1, .showcase h2 { font-size: min(14.75vw, 3.25rem); }
+  .showcase .cover-inner { padding-top: 6.75rem; gap: 1rem; }
+  .showcase .cover-text p { margin-block: .9rem 1rem; }
+  .showcase h1, .showcase h2 { font-size: clamp(2.7rem, min(14.75vw, 7.5svh), 3.25rem); }
   .menu-panel { padding-block: 1rem; }
   .menu-panel .motto { display: none; }
 }
@@ -713,9 +718,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
   .languages a { width: 3.4rem; border-block: 0; }
   .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
-  .showcase { --control-offset: clamp(2.25rem, 7svh, 7rem); }
-  .home-cover::after {
-    width: clamp(6rem, (100% - var(--max)) / 2 - .5rem, 16rem);
+  .showcase { --control-offset: clamp(4rem, 8svh, 7rem); }
+  .home-cover .cover-inner::before, .home-cover .cover-inner::after {
+    width: var(--trace-width, 12rem);
     height: auto;
   }
   .showcase .cover-inner {
@@ -777,13 +782,22 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .chapter:nth-of-type(3)::before { width: min(21rem, 47vw - 50%); }
 }
 
+/* Garder les extrémités des grands circuits dans les marges du titre. */
+@media (min-width: 90rem) {
+  .home-cover {
+    --trace-width: min(100% - var(--max) - 1rem, 32rem);
+    --trace-inset: min(0px, (100% - var(--max)) / 2 - var(--trace-width) - 1rem);
+  }
+}
+
 @media (prefers-contrast: more) {
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
   .footer { color: var(--black); --line: currentColor; }
   .footer .icon { filter: brightness(0); }
   .footer :focus-visible { outline-color: currentColor; }
-  .home-cover::after, .intro::after, .chapter:nth-of-type(odd)::before,
+  .home-cover .cover-inner::before, .home-cover .cover-inner::after,
+  .intro::after, .chapter:nth-of-type(odd)::before,
   .contact .page-intro::after, .footer::after { content: none; }
 }
 
