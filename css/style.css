@@ -593,7 +593,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   isolation: isolate;
 }
 .intro::after, .chapter:nth-of-type(odd)::before,
-.contact .page-intro::after, .footer::before, .footer::after {
+.contact .page-intro::after, .footer::before, .footer::after, .credits::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -688,7 +688,20 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 .footer .eyebrow::before { display: none; }
 .footer .row { font-size: .87rem; min-height: 2.75rem; padding-block: .5rem; }
 .identity a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.credits { font-size: .78rem; line-height: 1.55; }
+.credits {
+  position: relative;
+  isolation: isolate;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.credits::before {
+  inset: 0 0 0 auto;
+  width: min(24%, 4.5rem);
+  background-image: var(--chip);
+  background-position: right center;
+  filter: brightness(0);
+  opacity: .3;
+}
 .credits p + p { margin-top: .55rem; }
 .credits a { text-decoration: underline; text-underline-offset: .25em; }
 .to-top {
@@ -890,7 +903,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer :focus-visible { outline-color: currentColor; }
   .showcase::before, .showcase::after,
   .intro::after, .chapter:nth-of-type(odd)::before,
-  .contact .page-intro::after, .footer::before, .footer::after { content: none; }
+  .contact .page-intro::after, .footer::before, .footer::after, .credits::before { content: none; }
 }
 
 /* La boucle descend de la hauteur exacte du motif Zalgo. */
