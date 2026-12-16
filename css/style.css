@@ -209,6 +209,35 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; }
 
+/* Le texte déformé reste décoratif, sous le nom du lien. */
+.secret-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 3.75rem;
+  padding-inline: .75rem;
+  border-block: 1px solid var(--accent);
+  background: #1b0000;
+  font-weight: 520;
+  text-shadow: -1px 0 #e80000, 1px 0 #008b98, 0 1px 4px #000;
+}
+.secret-link::before, .secret-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.secret-link::before {
+  inset: -7rem -1rem 0;
+  background: url("../assets/zalgo.svg") center top / 28rem 7rem repeat;
+  filter: brightness(1.4);
+}
+.secret-link::after {
+  background: linear-gradient(90deg, #0008 0 42%, transparent 72%, #0008),
+              repeating-linear-gradient(transparent 0 3px, #0005 3px 4px);
+}
+
 /* Carrousels à défilement natif */
 .gallery { position: relative; min-width: 0; }
 .slides {
@@ -672,6 +701,16 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .action { font-size: .85rem; }
 }
 
+/* Garder les neuf entrées accessibles sur les écrans courts. */
+@media (max-height: 43.5rem) {
+  .menu-panel .row:not(.secret-link) { min-height: 2.75rem; padding-block: .6rem; }
+  .menu-title { margin-bottom: .75rem; }
+}
+@media (max-height: 39.5rem) {
+  .menu-panel { padding-block: .65rem; }
+  .menu-panel .eyebrow, .menu-title, .menu-panel .motto { display: none; }
+}
+
 @media (min-width: 39rem) {
   .masthead { top: 1.75rem; }
   .bar { width: min(100% - 2 * var(--gutter), var(--max)); }
@@ -814,6 +853,8 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 @media (prefers-contrast: more) {
+  .secret-link::before, .secret-link::after { content: none; }
+  .secret-link { text-shadow: none; }
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
   .footer { color: var(--black); --line: currentColor; }
@@ -824,6 +865,15 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro::after, .footer::after { content: none; }
 }
 
+/* La boucle descend de la hauteur exacte du motif Zalgo. */
+@keyframes zalgo {
+  to { transform: translateY(7rem); }
+}
+@keyframes glitch {
+  41% { translate: -.7rem; }
+  43% { translate: .35rem; }
+  44% { translate: 0; }
+}
 @keyframes signal {
   from { stroke-width: 1.6; opacity: .6; }
   to { stroke-width: 3.2; opacity: 1; stroke: #f6120c; }
@@ -833,6 +883,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   to { stroke-width: 5.3; stroke: #ff4235; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .menu[open] .secret-link::before {
+    animation: zalgo 4.8s linear infinite, glitch 3.2s steps(1) infinite;
+  }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
