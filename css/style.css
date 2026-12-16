@@ -374,6 +374,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 /* Le portrait se fond dans le noir à gauche du visage et sous le texte. */
 .home-cover { background: var(--black); }
 .home-cover .cover-image {
+  top: -4vw;
   left: auto;
   width: 74%;
   height: min(100%, 174vw);
@@ -819,6 +820,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   }
   .showcase .cover:not(.home-cover) .cover-image { object-position: 70% center; }
   .home-cover .cover-image {
+    top: 0;
     width: min(60%, 66rem);
     mask-image: linear-gradient(90deg, transparent, black 44%);
   }
