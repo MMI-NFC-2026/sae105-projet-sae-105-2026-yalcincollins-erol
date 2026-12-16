@@ -606,9 +606,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   --circuit-oeuvres: url("../assets/circuit-pistes.svg#point-titre");
   inset: -.35em 0 -.3em 0;
   /* Le miroir place le bord droit du motif sous les premières lettres. */
-  background-image: linear-gradient(to left, #000e, #000a 3.8em, transparent 5.4em),
+  background-image: linear-gradient(to left, #000e, #000a 4.1em, transparent 5.4em),
                     var(--circuit-oeuvres);
-  background-size: cover;
+  background-size: 100% 100%, calc(100% + .55em) auto;
   background-position: left 44%;
   transform: scaleX(-1);
   mask-image: linear-gradient(transparent, black 18% 82%, transparent);
