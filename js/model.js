@@ -14,17 +14,6 @@ let frame;
 let lastTime;
 let angle = 32 * Math.PI / 180;
 
-// Chaque pilule tourne sur son axe et reste de son côté du cadre.
-function moveCapsules(model, rotation) {
-  model.children.forEach((pill, index) => {
-    const side = index === 0 ? -1 : 1;
-    const phase = rotation + side;
-    pill.position.set(side * 1.48, side * .32 * (1 + Math.sin(rotation)), 0);
-    pill.rotation.set(.16 + .4 * Math.sin(phase), side * rotation, .54 + .16 * Math.cos(phase), "ZXY");
-  });
-}
-
-// Seul le modèle de la page en cours est chargé.
 async function prepareModel() {
   const context = canvas.getContext("webgl2", {
     alpha: true, antialias: true, powerPreference: "low-power"
@@ -34,19 +23,17 @@ async function prepareModel() {
   const T = await import("./vendor/three.min.js");
   const loader = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const { scene: model } = await loader.loadAsync(`../assets/models/${modelName}.glb`);
-  const capsules = modelName === "capsules";
   const renderer = new T.WebGLRenderer({ canvas, context, alpha: true });
-  const size = capsules ? 80 : 120;
-  renderer.setSize(7 * size, 6 * size, false);
+  renderer.setSize(840, 720, false);
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = capsules ? .78 : .98;
+  renderer.toneMappingExposure = .98;
 
   const camera = new T.PerspectiveCamera(22.1, 7 / 6, .1, 24);
   const scene = new T.Scene();
   const room = new T.RoomEnvironment();
   const environment = new T.PMREMGenerator(renderer);
   scene.environment = environment.fromScene(room, .04).texture;
-  scene.environmentIntensity = capsules ? .3 : .38;
+  scene.environmentIntensity = .38;
   environment.dispose();
   room.dispose();
 
@@ -57,41 +44,26 @@ async function prepareModel() {
   }
   light(0x7bdfff, 3.8, 2, 2, -4);
 
-  let move;
-  if (capsules) {
-    camera.position.z = 7.9;
-    model.scale.setScalar(.456);
-    scene.add(model);
-    light(0xe4f0ff, 1.9, 3, 4, 4);
-    light(0xff9988, 4, -4, 2, -3);
-    model.traverse(part => {
-      if (part.material?.emissiveMap) part.material.emissiveIntensity *= .85;
-      if (part.material?.transparent) part.material.emissiveIntensity = .3;
-    });
-    move = rotation => moveCapsules(model, rotation);
-  } else {
-    camera.position.set(0, 3.05, 7.25);
-    camera.lookAt(0, -.12, 0);
-    light(0xc4e5ff, 1.9, 3, 4, 4);
-    light(0xdce9fa, 2.4, -4, 2, -3);
-    light(0xe9effa, .65, -4, .3, 1);
-    model.traverse(part => {
-      if (part.material?.emissiveMap) {
-        part.material.roughness = .45;
-        part.material.emissiveIntensity = Math.min(5, part.material.emissiveIntensity);
-      }
-    });
-    // Centrer le laptop sur son axe de rotation.
-    const pivot = new T.Group();
-    const center = new T.Box3().setFromObject(model, true).getCenter(new T.Vector3());
-    model.position.sub(center);
-    pivot.add(model);
-    scene.add(pivot);
-    move = rotation => { pivot.rotation.y = rotation; };
-  }
+  camera.position.set(0, 3.05, 7.25);
+  camera.lookAt(0, -.12, 0);
+  light(0xc4e5ff, 1.9, 3, 4, 4);
+  light(0xdce9fa, 2.4, -4, 2, -3);
+  light(0xe9effa, .65, -4, .3, 1);
+  model.traverse(part => {
+    if (part.material?.emissiveMap) {
+      part.material.roughness = .45;
+      part.material.emissiveIntensity = Math.min(5, part.material.emissiveIntensity);
+    }
+  });
+  // Centrer le laptop sur son axe de rotation.
+  const pivot = new T.Group();
+  const center = new T.Box3().setFromObject(model, true).getCenter(new T.Vector3());
+  model.position.sub(center);
+  pivot.add(model);
+  scene.add(pivot);
 
   return rotation => {
-    move(rotation);
+    pivot.rotation.y = rotation;
     renderer.render(scene, camera);
   };
 }
