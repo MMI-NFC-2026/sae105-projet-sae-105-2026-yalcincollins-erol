@@ -584,7 +584,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 /* Le rouge du pied de page commence sur la piste centrale. */
 .footer .divider {
   clip-path: inset(0 0 50%);
-  margin-bottom: calc(2.4rem - var(--divider-height) / 2);
+  margin-bottom: calc(1.35rem - var(--divider-height) / 2);
 }
 
 /* Les circuits restent derrière le contenu et ne captent aucun geste. */
@@ -593,7 +593,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   isolation: isolate;
 }
 .intro::after, .chapter:nth-of-type(odd)::before,
-.contact .page-intro::after, .footer::after {
+.contact .page-intro::after, .footer::before, .footer::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -657,29 +657,39 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-image: var(--duo);
   background-position: left center;
 }
+.footer::before, .footer::after {
+  filter: brightness(0);
+  opacity: .35;
+}
+.footer::before {
+  right: 0;
+  top: calc(var(--divider-height) / 2 + 1rem);
+  width: min(40%, 12rem);
+  aspect-ratio: 656 / 320;
+  background-image: var(--duo);
+}
 .footer::after {
   right: 0;
   bottom: .5rem;
-  width: min(43%, 9rem);
+  width: min(48%, 11rem);
   aspect-ratio: 574 / 418;
   background-image: var(--traces);
   transform: scaleX(-1);
-  filter: brightness(0);
-  opacity: .72;
 }
 
 /* Pied de page */
 .footer {
-  padding-bottom: 2.4rem;
+  padding-bottom: 1.25rem;
   background: linear-gradient(var(--black) 0 calc(var(--divider-height) / 2 - 1px), var(--accent) 0);
 }
-.footer .logo { filter: brightness(0); }
-.footer .wrap { display: grid; gap: 2rem; align-items: start; }
-.footer .eyebrow { margin-top: 1rem; font-size: .66rem; }
+.footer .logo { width: min(13.5rem, 54vw); filter: brightness(0); }
+.footer .wrap { display: grid; gap: 1.1rem 2rem; align-items: start; }
+.footer .eyebrow { margin-top: .3rem; font-size: .66rem; }
 .footer .eyebrow::before { display: none; }
+.footer .row { font-size: .87rem; min-height: 2.75rem; padding-block: .5rem; }
 .identity a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.credits { font-size: .84rem; }
-.credits p + p { margin-top: .85rem; }
+.credits { font-size: .78rem; line-height: 1.55; }
+.credits p + p { margin-top: .55rem; }
 .credits a { text-decoration: underline; text-underline-offset: .25em; }
 .to-top {
   display: inline-flex;
@@ -688,7 +698,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   width: fit-content;
   min-height: 2.75rem;
   font-weight: 460;
-  font-size: .85rem;
+  font-size: .8rem;
 }
 .to-top .icon { transform: rotate(-90deg); }
 
@@ -860,8 +870,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .related { align-self: end; }
   .contact { max-width: var(--max); grid-template-columns: 1fr 1fr; gap: 4.5rem; }
   .contact .page-intro { max-width: 31rem; }
-  .footer .wrap { grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem 5rem; }
+  .footer .wrap { grid-template-columns: 1fr 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 5rem); }
   .footer nav { grid-row: auto; }
+  .footer::before { inset: auto auto .5rem 0; width: min(30%, 24rem); }
   .footer::after { width: clamp(8rem, (100% - var(--max)) / 2 - .5rem, 16rem); }
 }
 
@@ -879,7 +890,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer :focus-visible { outline-color: currentColor; }
   .showcase::before, .showcase::after,
   .intro::after, .chapter:nth-of-type(odd)::before,
-  .contact .page-intro::after, .footer::after { content: none; }
+  .contact .page-intro::after, .footer::before, .footer::after { content: none; }
 }
 
 /* La boucle descend de la hauteur exacte du motif Zalgo. */
