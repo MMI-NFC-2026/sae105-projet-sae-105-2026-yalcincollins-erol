@@ -370,7 +370,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 /* Le portrait se fond dans le noir à gauche du visage et sous le texte. */
 .home-cover { background: var(--black); }
 .home-cover .cover-image {
-  top: -4vw;
+  top: -8vw;
   left: auto;
   width: 74%;
   height: min(100%, 174vw);
@@ -378,7 +378,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
   mask-image: linear-gradient(90deg, transparent, black 64%);
 }
 .home-cover::before {
-  background: linear-gradient(#0005, transparent 28%, #0006 46%, #000 min(75%, 170vw));
+  background: linear-gradient(#0005, transparent 28%, #0006 46%, #000 min(75%, 166vw));
 }
 .novel .cover-image, .neuromancer .cover-image { filter: saturate(.58) brightness(.77); }
 .showcase .cover-text { width: 100%; }
