@@ -215,9 +215,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   isolation: isolate;
   overflow: hidden;
   justify-content: flex-end;
-  min-height: 3.75rem;
-  padding-inline: .75rem;
-  border-block: 1px solid var(--accent);
+  border-bottom-color: var(--accent);
   background: #1b0000;
 }
 .secret-link::before, .secret-link::after {
@@ -233,6 +231,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   filter: brightness(1.4);
 }
 .secret-link::after {
+  border-top: 1px solid var(--accent);
   background: linear-gradient(90deg, transparent 75%, #0009),
               repeating-linear-gradient(transparent 0 3px, #0005 3px 4px);
 }
@@ -702,7 +701,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* Garder les neuf entrées accessibles sur les écrans courts. */
 @media (max-height: 43.5rem) {
-  .menu-panel .row:not(.secret-link) { min-height: 2.75rem; padding-block: .6rem; }
+  .menu-panel .row { min-height: 2.75rem; padding-block: .6rem; }
   .menu-title { margin-bottom: .75rem; }
 }
 @media (max-height: 39.5rem) {
