@@ -169,23 +169,29 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   white-space: nowrap;
 }
 .quick-links { display: none; }
-.languages { display: flex; }
-.menu summary, .languages a { border: 1px solid var(--accent); }
-.languages a {
-  display: grid;
-  place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+.languages { position: relative; }
+.menu summary, .languages summary { border: 1px solid var(--accent); }
+.languages summary.square {
+  display: flex;
+  justify-content: center;
+  gap: .45rem;
+  width: 3.65rem;
   font-size: .88rem;
   font-weight: 500;
 }
-.languages a + a { border-left: none; }
-.languages [aria-current], .menu[open] summary {
+.languages summary::after {
+  content: "";
+  border: .22rem solid transparent;
+  border-bottom: 0;
+  border-top: .29rem solid currentColor;
+}
+.languages[open] summary::after { transform: rotate(180deg); }
+.languages[open] summary, .menu[open] summary {
   background: var(--fill);
 }
 .menu summary .icon:last-child, .menu[open] summary .icon:first-of-type { display: none; }
 .menu[open] summary .icon:last-child { display: block; }
-.menu-panel, .dropdown {
+.menu-panel, .dropdown, .language-options {
   position: absolute;
   top: 100%;
   right: 0;
@@ -195,6 +201,17 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   backdrop-filter: blur(16px);
   box-shadow: 0 16px 30px #0006;
 }
+.language-options { min-width: 10rem; }
+.language-options a {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+}
+.language-options a + a { border-top: 1px solid var(--line); }
+.language-options a[aria-current] { box-shadow: inset 3px 0 var(--accent); font-weight: 560; }
+.language-options small { font-size: .75rem; }
 .menu-panel {
   width: min(100%, 26rem);
   padding: 1.5rem;
@@ -264,7 +281,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .controls span { min-width: 6rem; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
 .controls .square { border: 0; border-left: 1px solid var(--accent); }
 .controls .square:last-child { border-right: 1px solid var(--accent); }
-.controls .square:focus-visible, .languages a:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.controls .square:focus-visible, .languages :focus-visible { outline-offset: -4px; outline-color: currentColor; }
 .pick { flex: 1; padding-inline: .5rem; }
 .pick:focus-visible { outline: 2px dashed currentColor; outline-offset: -4px; }
 .slides figure > img {
@@ -790,8 +807,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   }
   .dropdown a::before { content: ""; height: 1px; width: 1.1rem; }
   .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
-  .languages a { width: 3.4rem; border-block: 0; }
-  .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
+  .languages summary.square { width: 4.25rem; height: 100%; border-block: 0; }
   /* Laisser les deux pilules visibles sous le carrousel sur les écrans larges. */
   .showcase { --control-offset: clamp(8rem, 40svh - 10rem, 17.5rem); }
   .showcase .cover-inner {
