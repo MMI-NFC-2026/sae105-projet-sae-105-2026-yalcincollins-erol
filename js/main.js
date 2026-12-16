@@ -31,6 +31,40 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Chaque groupe du lien secret change de texte au creux de son fondu.
+const secretLink = document.querySelector(".secret-link");
+if (secretLink) {
+  const code = document.createElement("span");
+  code.className = "secret-code";
+  code.setAttribute("aria-hidden", "true");
+
+  function pick(characters) {
+    return characters[Math.floor(Math.random() * characters.length)];
+  }
+
+  function zalgo() {
+    const above = "\u0300\u0302\u0307\u030d\u0311\u033d\u034a\u035b";
+    const below = "\u0316\u0319\u0323\u0325\u032c\u0330\u0339\u0353";
+    let text = "";
+    for (let i = 0; i < 4; i++) {
+      text += pick("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/#");
+      if (Math.random() < .5) text += pick("\u0334\u0335\u0337\u0338");
+      text += pick(above) + pick(below);
+    }
+    return text;
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const group = document.createElement("span");
+    group.textContent = zalgo();
+    group.addEventListener("animationiteration", () => {
+      group.textContent = zalgo();
+    });
+    code.append(group);
+  }
+  secretLink.prepend(code);
+}
+
 // Le défilement natif permet aussi de parcourir les images au doigt.
 for (const gallery of document.querySelectorAll(".gallery")) {
   const track = gallery.querySelector(".slides");

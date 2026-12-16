@@ -232,16 +232,24 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   overflow: hidden;
   justify-content: flex-end;
 }
-.secret-link::before {
-  --hauteur-motif: 7rem;
-  content: "";
+.secret-code, .secret-link::before {
   position: absolute;
   inset: 0 2.25rem 0 0;
   margin-block: auto;
   height: 1.5rem;
+  overflow: hidden;
   pointer-events: none;
-  background: url("../assets/code-menu.svg") left top / 28rem var(--hauteur-motif) repeat-y;
-  mask-image: linear-gradient(transparent, black 20% 80%, transparent);
+  color: #ff2525;
+  font: clamp(.75rem, 3.6vw, .95rem)/1.5rem ui-monospace, monospace;
+  white-space: nowrap;
+}
+.secret-code {
+  display: flex;
+  justify-content: space-between;
+}
+/* Motif fixe si JavaScript est désactivé. */
+.secret-link:not(:has(.secret-code))::before {
+  content: "0̸̖̽7͎̑X̷͝Ḁ̶̍  N̵̨̑U̸̖͆L̴̰̅L̸͔͝  Ṟ̵͑3̴̮̎D̷̼͌1  S̷͚̏0̴̞͊N̴͛͜G̶̮͌  B̸͑1̸̲͑Ȓ̴͚D̵̩͘  E̷͇̎R̵̳̽Ṟ̴͘0̸͇̀";
 }
 
 /* Carrousels à défilement natif */
@@ -908,7 +916,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 @media (prefers-contrast: more) {
-  .secret-link::before { content: none; }
+  .secret-code, .secret-link::before { display: none; }
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
   .footer { color: var(--black); --line: currentColor; }
@@ -919,8 +927,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro::after, .footer::before, .footer::after, .feature h2::after { content: none; }
 }
 
-@keyframes defilement-vertical {
-  to { background-position: left var(--hauteur-motif); }
+@keyframes fondu-zalgo {
+  0%, 6%, 94%, 100% { opacity: 0; }
+  22%, 72% { opacity: 1; }
 }
 @keyframes signal {
   from { stroke-width: 1.6; opacity: .6; }
@@ -932,9 +941,13 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .article-cover .eyebrow::after { background-image: url("../assets/images/embleme-tour.webp"); }
-  .menu[open] .secret-link::before {
-    animation: defilement-vertical 4.8s linear infinite;
-  }
+  .menu[open] .secret-code span { animation: fondu-zalgo 2.7s ease-in-out infinite; }
+  .menu[open] .secret-code span:nth-child(odd) { animation-duration: 3.2s; }
+  .menu[open] .secret-code span:nth-child(2) { animation-delay: -1.8s; }
+  .menu[open] .secret-code span:nth-child(3) { animation-delay: -.95s; }
+  .menu[open] .secret-code span:nth-child(4) { animation-delay: -2.4s; }
+  .menu[open] .secret-code span:nth-child(5) { animation-delay: -2.1s; }
+  .menu[open] .secret-code span:nth-child(6) { animation-delay: -.8s; }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
