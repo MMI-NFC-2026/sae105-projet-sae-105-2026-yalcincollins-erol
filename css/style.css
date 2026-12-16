@@ -588,12 +588,12 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 /* Les circuits restent derrière le contenu et ne captent aucun geste. */
-.intro, .chapter, .contact .page-intro, .footer, .feature {
+.intro, .chapter, .contact .page-intro, .footer, .feature h2 {
   position: relative;
   isolation: isolate;
 }
 .intro::after, .chapter:nth-of-type(odd)::before,
-.contact .page-intro::after, .footer::before, .footer::after, .feature::after {
+.contact .page-intro::after, .footer::before, .footer::after, .feature h2::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -602,13 +602,17 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-size: contain;
   opacity: .27;
 }
-.feature::after {
-  top: .6rem;
-  right: 0;
-  width: min(53%, 10.5rem);
-  aspect-ratio: 320 / 220;
-  background-image: url("../assets/circuit-angle.svg");
-  opacity: .58;
+.feature h2::after {
+  --circuit-oeuvres: url("../assets/circuit-pistes.svg#point-titre");
+  inset: -.35em 0 -.3em 0;
+  /* Le miroir place le bord droit du motif sous les premières lettres. */
+  background-image: linear-gradient(to left, #000e, #000a 3.8em, transparent 5.4em),
+                    var(--circuit-oeuvres);
+  background-size: cover;
+  background-position: left 44%;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(transparent, black 18% 82%, transparent);
+  opacity: .32;
 }
 /* Le laptop est le seul lien de la page secrète. */
 .secret {
@@ -877,7 +881,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .feature { grid-template-columns: 2fr 3fr; align-content: center; }
   .feature .gallery { grid-row: 1 / 3; grid-column: 2; }
   .feature h2, .continue h2 { font-size: 3.6rem; }
-  .feature::after { width: min(8vw, 5.75rem); }
+  .feature h2::after { right: -2.5rem; }
   .related { align-self: end; }
   .contact { max-width: var(--max); grid-template-columns: 1fr 1fr; gap: 4.5rem; }
   .contact .page-intro { max-width: 31rem; }
@@ -901,7 +905,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer :focus-visible { outline-color: currentColor; }
   .showcase::before, .showcase::after,
   .intro::after, .chapter:nth-of-type(odd)::before,
-  .contact .page-intro::after, .footer::before, .footer::after, .feature::after { content: none; }
+  .contact .page-intro::after, .footer::before, .footer::after, .feature h2::after { content: none; }
 }
 
 /* La boucle descend de la hauteur exacte du motif Zalgo. */
@@ -928,7 +932,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
-  .feature::after { background-image: url("../assets/circuit-angle.svg#pulse"); }
+  .feature h2::after { --circuit-oeuvres: url("../assets/circuit-pistes.svg#oeuvres"); }
   :root {
     --traces: url("../assets/circuit-pistes.svg#pulse");
     --chip: url("../assets/circuit-puce.svg#pulse");
