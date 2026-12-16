@@ -611,7 +611,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 .model { display: block; aspect-ratio: 7 / 6; }
 .model img, .model canvas { display: block; width: 100%; height: 100%; }
-.secret .model { width: min(92vw, 95svh, 42rem); }
+.secret .model { width: min(69vw, 71svh, 31.5rem); }
 
 /* Les pilules et les pistes restent en place pendant le défilement des couvertures. */
 .showcase .model, .showcase::before, .showcase::after {
