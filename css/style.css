@@ -415,6 +415,18 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 /* Articles */
 .reading { max-width: 42rem; padding-block: 2rem 3.5rem; }
 .article-cover .cover-image { object-position: center; }
+.article-cover .cover-inner { position: relative; }
+.article-cover .eyebrow { padding-right: 3.5rem; }
+.article-cover .eyebrow::after {
+  content: "";
+  position: absolute;
+  right: -.4rem;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  background: url("../assets/images/embleme.webp") center / contain no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 .article-cover.transhumanisme { background: var(--black); }
 .transhumanisme .cover-inner, .neuromancer .cover-inner {
   min-height: 0;
@@ -926,6 +938,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   to { stroke-width: 5.3; stroke: #ff4235; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .article-cover .eyebrow::after { background-image: url("../assets/images/embleme-tour.webp"); }
   .menu[open] .secret-link::before {
     animation: zalgo 4.8s linear infinite, glitch 3.2s steps(1) infinite;
   }
