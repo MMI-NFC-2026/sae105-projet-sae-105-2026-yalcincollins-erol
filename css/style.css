@@ -604,7 +604,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 .feature h2::after {
   inset: -.35em 0 -.3em 3.25em;
-  background-image: var(--traces);
+  background-image: url("../assets/circuit-pistes.svg#point-titre");
   background-size: cover;
   background-position: left 44%;
   transform: scaleX(-1);
@@ -929,6 +929,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
+  .feature h2::after { background-image: url("../assets/circuit-pistes.svg#oeuvres"); }
   :root {
     --traces: url("../assets/circuit-pistes.svg#pulse");
     --chip: url("../assets/circuit-puce.svg#pulse");
