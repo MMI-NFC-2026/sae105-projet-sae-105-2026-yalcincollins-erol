@@ -226,7 +226,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; }
 
-/* Le motif occupe la hauteur d'une ligne de texte, le lien reste cliquable en entier. */
+/* Le motif reste dans le lien, à gauche de la flèche. */
 .secret-link {
   position: relative;
   overflow: hidden;
@@ -234,22 +234,37 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 }
 .secret-code, .secret-link::before {
   position: absolute;
-  inset: 0 2.25rem 0 0;
-  margin-block: auto;
-  height: 1.5rem;
+  inset: .15rem 2.25rem .15rem 0;
   overflow: hidden;
   pointer-events: none;
-  color: #ff2525;
-  font: clamp(.75rem, 3.6vw, .95rem)/1.5rem ui-monospace, monospace;
-  white-space: nowrap;
+  color: #ff374a;
+  font: 260 .8rem/1 Saira, sans-serif;
+  font-stretch: 78%;
+  text-shadow: 0 0 .35em currentColor;
 }
 .secret-code {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  place-items: center;
+  padding-inline: .15rem;
+  text-align: center;
+}
+.secret-code span { position: relative; width: .55em; }
+.secret-code span:nth-child(4n) { font-size: .64rem; color: #ac1525; }
+.secret-code span:nth-child(5n) {
+  font-size: .9rem;
+  border-radius: 50%;
+  box-shadow: .2em -.1em .45em .2em #e8000033;
 }
 /* Motif fixe si JavaScript est désactivé. */
 .secret-link:not(:has(.secret-code))::before {
-  content: "0̸̖̽7͎̑X̷͝Ḁ̶̍  N̵̨̑U̸̖͆L̴̰̅L̸͔͝  Ṟ̵͑3̴̮̎D̷̼͌1  S̷͚̏0̴̞͊N̴͛͜G̶̮͌  B̸͑1̸̲͑Ȓ̴͚D̵̩͘  E̷͇̎R̵̳̽Ṟ̴͘0̸͇̀";
+  content: "0  6  4   9  7   1  5  2    6   3  7  8  0\A   8  6   1  9   2  7  4  5   3   8  9   4";
+  white-space: pre;
+  align-content: center;
+  line-height: 1.3;
+  letter-spacing: .12em;
 }
 
 /* Carrousels à défilement natif */
@@ -949,9 +964,9 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro::after, .footer::before, .footer::after, .feature h2::after { content: none; }
 }
 
-@keyframes fondu-zalgo {
-  0%, 6%, 94%, 100% { opacity: 0; }
-  22%, 72% { opacity: 1; }
+@keyframes fondu-chiffre {
+  0%, 12%, 88%, 100% { opacity: 0; }
+  38%, 56% { opacity: 1; }
 }
 @keyframes signal {
   from { stroke-width: 1.6; opacity: .6; }
@@ -963,13 +978,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .article-cover .eyebrow::after { background-image: url("../assets/images/embleme-tour.webp"); }
-  .menu[open] .secret-code span { animation: fondu-zalgo 2.7s ease-in-out infinite; }
-  .menu[open] .secret-code span:nth-child(odd) { animation-duration: 3.2s; }
-  .menu[open] .secret-code span:nth-child(2) { animation-delay: -1.8s; }
-  .menu[open] .secret-code span:nth-child(3) { animation-delay: -.95s; }
-  .menu[open] .secret-code span:nth-child(4) { animation-delay: -2.4s; }
-  .menu[open] .secret-code span:nth-child(5) { animation-delay: -2.1s; }
-  .menu[open] .secret-code span:nth-child(6) { animation-delay: -.8s; }
+  .menu[open] .secret-code span { animation: fondu-chiffre 4s ease-in-out infinite; }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
