@@ -344,7 +344,7 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
   height: 100%;
   padding-bottom: calc(var(--control-offset) + 4rem);
 }
-.home-cover .cover-image { object-position: 73% center; }
+.home-cover .cover-image { object-position: 65% center; }
 /* Sur mobile, laisser apparaître la photo en haut à droite du titre. */
 .cover::before {
   background: linear-gradient(90deg, var(--black), #000000b3 30%, transparent 90%),
