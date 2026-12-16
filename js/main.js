@@ -44,13 +44,13 @@ function createSecretCode() {
   code.className = "secret-code";
   code.setAttribute("aria-hidden", "true");
 
-  function randomDigit() {
-    return Math.floor(Math.random() * 10);
+  function randomBit() {
+    return Math.random() < .5 ? "0" : "1";
   }
 
   for (let i = 0; i < 60; i++) {
     const digit = document.createElement("span");
-    digit.textContent = randomDigit();
+    digit.textContent = randomBit();
     digit.style.left = (Math.random() - .5) * .4 + "em";
     digit.style.top = (Math.random() - .5) * .1 + "em";
     digit.style.setProperty("--phase", -Math.random());
@@ -59,7 +59,7 @@ function createSecretCode() {
 
   // Chaque chiffre change au moment où son fondu le rend invisible.
   code.addEventListener("animationiteration", (event) => {
-    event.target.textContent = randomDigit();
+    event.target.textContent = randomBit();
   });
   secretLink.prepend(code);
 }

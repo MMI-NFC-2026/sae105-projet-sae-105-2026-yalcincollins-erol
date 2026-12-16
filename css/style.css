@@ -256,7 +256,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 }
 /* Motif fixe si JavaScript est désactivé. */
 .secret-link:not(:has(.secret-code))::before {
-  content: "0  6  4   9  7   1  5  2    6   3  7  8  0\A   8  6   1  9   2  7  4  5   3   8  9   4";
+  content: "0  1  0   0  1   1  0  1    1   0  1  0  0\A   1  0   1  1   0  1  0  0   1   1  0   1";
   white-space: pre;
   font-size: .65rem;
   line-height: 1;
