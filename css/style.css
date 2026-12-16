@@ -24,6 +24,7 @@
   --traces: url("../assets/circuit-pistes.svg");
   --chip: url("../assets/circuit-puce.svg");
   --duo: url("../assets/circuit-duo.svg");
+  --emblem: url("../assets/images/embleme.webp");
 }
 
 * { box-sizing: border-box; }
@@ -81,15 +82,25 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: .75rem;
+  gap: .5rem;
 }
 .eyebrow::before {
   content: "";
-  flex: 0 0 1.125rem;
+  flex: none;
+}
+.home .eyebrow::before {
+  width: 3px;
   height: .85em;
   margin-left: .1rem;
-  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px);
+  background: var(--accent);
   transform: skew(-25deg);
+}
+body:not(.home) .eyebrow::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--emblem) center / contain no-repeat;
+  filter: brightness(1.6);
+  mix-blend-mode: screen;
 }
 .lead { font-size: clamp(1.12rem, 3vw, 1.38rem); line-height: 1.55; }
 .row, .action {
@@ -445,22 +456,10 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 /* Articles */
 .reading { max-width: 42rem; padding-block: 2rem 3.5rem; }
 .article-cover .cover-image { object-position: center; }
-.article-cover .cover-inner { position: relative; }
 .article-cover .eyebrow {
   justify-content: flex-end;
-  padding-left: 3.5rem;
   text-align: right;
   text-shadow: 0 1px 3px #000, 0 0 8px #000;
-}
-.article-cover .eyebrow::after {
-  content: "";
-  position: absolute;
-  left: -.4rem;
-  width: 3.25rem;
-  aspect-ratio: 1;
-  background: url("../assets/images/embleme.webp") center / contain no-repeat;
-  mix-blend-mode: screen;
-  pointer-events: none;
 }
 .article-cover.transhumanisme { background: var(--black); }
 .transhumanisme .cover-inner, .neuromancer .cover-inner {
@@ -975,7 +974,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   to { stroke-width: 5.3; stroke: #ff4235; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .article-cover .eyebrow::after { background-image: url("../assets/images/embleme-tour.webp"); }
   .menu[open] .secret-code span {
     --cycle: calc(4s / 1.5);
     animation: fondu-chiffre var(--cycle) ease-in-out infinite;
@@ -990,6 +988,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
     --traces: url("../assets/circuit-pistes.svg#pulse");
     --chip: url("../assets/circuit-puce.svg#pulse");
     --duo: url("../assets/circuit-duo.svg#pulse");
+    --emblem: url("../assets/images/embleme-tour.webp");
   }
   html, .slides { scroll-behavior: smooth; }
   .card .cover-image { transition: transform .45s ease-out; }
