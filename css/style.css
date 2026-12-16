@@ -588,12 +588,12 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 /* Les circuits restent derrière le contenu et ne captent aucun geste. */
-.intro, .chapter, .contact .page-intro, .footer {
+.intro, .chapter, .contact .page-intro, .footer, .feature h2 {
   position: relative;
   isolation: isolate;
 }
 .intro::after, .chapter:nth-of-type(odd)::before,
-.contact .page-intro::after, .footer::before, .footer::after, .credits::before {
+.contact .page-intro::after, .footer::before, .footer::after, .feature h2::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -601,6 +601,14 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-repeat: no-repeat;
   background-size: contain;
   opacity: .27;
+}
+.feature h2::after {
+  inset: -.5rem 0 auto auto;
+  width: min(34%, 8.5rem);
+  aspect-ratio: 574 / 418;
+  background-image: var(--traces);
+  transform: scaleX(-1);
+  opacity: .65;
 }
 /* Le laptop est le seul lien de la page secrète. */
 .secret {
@@ -688,20 +696,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 .footer .eyebrow::before { display: none; }
 .footer .row { font-size: .87rem; min-height: 2.75rem; padding-block: .5rem; }
 .identity a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.credits {
-  position: relative;
-  isolation: isolate;
-  font-size: .78rem;
-  line-height: 1.55;
-}
-.credits::before {
-  inset: 0 0 0 auto;
-  width: min(24%, 4.5rem);
-  background-image: var(--chip);
-  background-position: right center;
-  filter: brightness(0);
-  opacity: .3;
-}
+.credits { font-size: .78rem; line-height: 1.55; }
 .credits p + p { margin-top: .55rem; }
 .credits a { text-decoration: underline; text-underline-offset: .25em; }
 .to-top {
@@ -880,6 +875,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .feature { grid-template-columns: 2fr 3fr; align-content: center; }
   .feature .gallery { grid-row: 1 / 3; grid-column: 2; }
   .feature h2, .continue h2 { font-size: 3.6rem; }
+  .feature h2::after { right: -2.5rem; width: min(26%, 6rem); }
   .related { align-self: end; }
   .contact { max-width: var(--max); grid-template-columns: 1fr 1fr; gap: 4.5rem; }
   .contact .page-intro { max-width: 31rem; }
@@ -903,7 +899,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .footer :focus-visible { outline-color: currentColor; }
   .showcase::before, .showcase::after,
   .intro::after, .chapter:nth-of-type(odd)::before,
-  .contact .page-intro::after, .footer::before, .footer::after, .credits::before { content: none; }
+  .contact .page-intro::after, .footer::before, .footer::after, .feature h2::after { content: none; }
 }
 
 /* La boucle descend de la hauteur exacte du motif Zalgo. */
