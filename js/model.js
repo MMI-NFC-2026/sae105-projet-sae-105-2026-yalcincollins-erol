@@ -73,8 +73,8 @@ async function prepareModel() {
     camera.position.set(0, 3.05, 7.25);
     camera.lookAt(0, -.12, 0);
     light(0xc4e5ff, 1.9, 3, 4, 4);
-    light(0xff0300, 9, -4, 2, -3);
-    light(0xff0700, 3, -4, .3, 1);
+    light(0xdce9fa, 2.4, -4, 2, -3);
+    light(0xe9effa, .65, -4, .3, 1);
     model.traverse(part => {
       if (part.material?.emissiveMap) {
         part.material.roughness = .45;
