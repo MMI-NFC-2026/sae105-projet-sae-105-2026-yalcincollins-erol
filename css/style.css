@@ -545,7 +545,11 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 @media (min-width: 48.01rem) {
   .divider-branches { display: block; }
 }
-.footer .divider { margin-bottom: 2.4rem; }
+/* Le rouge du pied de page commence sur la piste centrale. */
+.footer .divider {
+  clip-path: inset(0 0 50%);
+  margin-bottom: calc(2.4rem - var(--divider-height) / 2);
+}
 
 /* Les circuits restent derrière le contenu et ne captent aucun geste. */
 .intro, .chapter, .contact .page-intro, .footer {
@@ -621,7 +625,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 /* Pied de page */
 .footer {
   padding-bottom: 2.4rem;
-  background: var(--accent);
+  background: linear-gradient(var(--black) 0 calc(var(--divider-height) / 2 - 1px), var(--accent) 0);
 }
 .footer .logo { filter: brightness(0); }
 .footer .wrap { display: grid; gap: 2rem; align-items: start; }
@@ -801,7 +805,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro { max-width: 31rem; }
   .footer .wrap { grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem 5rem; }
   .footer nav { grid-row: auto; }
-  .footer::after { width: clamp(9.5rem, 24vw - 6rem, 16rem); }
+  .footer::after { width: clamp(8rem, (100% - var(--max)) / 2 - .5rem, 16rem); }
 }
 
 @media (min-width: 76rem) {
