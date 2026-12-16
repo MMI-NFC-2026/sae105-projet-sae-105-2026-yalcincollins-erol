@@ -52,8 +52,8 @@ function createSecretCode() {
     const digit = document.createElement("span");
     digit.textContent = randomDigit();
     digit.style.left = (Math.random() - .5) * .4 + "em";
-    digit.style.top = (Math.random() - .5) * .3 + "em";
-    digit.style.animationDelay = -Math.random() * 4 + "s";
+    digit.style.top = (Math.random() - .5) * .1 + "em";
+    digit.style.setProperty("--phase", -Math.random());
     code.append(digit);
   }
 
