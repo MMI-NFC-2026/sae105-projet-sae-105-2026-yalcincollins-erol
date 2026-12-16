@@ -233,16 +233,15 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   justify-content: flex-end;
 }
 .secret-link::before {
+  --hauteur-motif: 7rem;
   content: "";
   position: absolute;
   inset: 0 2.25rem 0 0;
   margin-block: auto;
   height: 1.5rem;
   pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 3px, #0005 3px 4px),
-              url("../assets/zalgo.svg") center top / 28rem 7rem repeat;
+  background: url("../assets/code-menu.svg") left top / 28rem var(--hauteur-motif) repeat-y;
   mask-image: linear-gradient(transparent, black 20% 80%, transparent);
-  filter: brightness(1.4);
 }
 
 /* Carrousels à défilement natif */
@@ -920,14 +919,8 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro::after, .footer::before, .footer::after, .feature h2::after { content: none; }
 }
 
-/* La boucle descend de la hauteur exacte du motif Zalgo. */
-@keyframes zalgo {
-  to { background-position: 0 0, center 7rem; }
-}
-@keyframes glitch {
-  41% { translate: -.7rem; }
-  43% { translate: .35rem; }
-  44% { translate: 0; }
+@keyframes defilement-vertical {
+  to { background-position: left var(--hauteur-motif); }
 }
 @keyframes signal {
   from { stroke-width: 1.6; opacity: .6; }
@@ -940,7 +933,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 @media (prefers-reduced-motion: no-preference) {
   .article-cover .eyebrow::after { background-image: url("../assets/images/embleme-tour.webp"); }
   .menu[open] .secret-link::before {
-    animation: zalgo 4.8s linear infinite, glitch 3.2s steps(1) infinite;
+    animation: defilement-vertical 4.8s linear infinite;
   }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
