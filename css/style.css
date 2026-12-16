@@ -209,31 +209,23 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; }
 
-/* Le motif Zalgo défile derrière la flèche du lien secret. */
+/* Le motif occupe la hauteur d'une ligne de texte, le lien reste cliquable en entier. */
 .secret-link {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   justify-content: flex-end;
-  border-bottom-color: var(--accent);
-  background: #1b0000;
-}
-.secret-link::before, .secret-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
 }
 .secret-link::before {
-  inset: -7rem -1rem 0;
-  background: url("../assets/zalgo.svg") center top / 28rem 7rem repeat;
+  content: "";
+  position: absolute;
+  inset: 0 2.25rem 0 0;
+  margin-block: auto;
+  height: 1.5rem;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #0005 3px 4px),
+              url("../assets/zalgo.svg") center top / 28rem 7rem repeat;
+  mask-image: linear-gradient(transparent, black 20% 80%, transparent);
   filter: brightness(1.4);
-}
-.secret-link::after {
-  border-top: 1px solid var(--accent);
-  background: linear-gradient(90deg, transparent 75%, #0009),
-              repeating-linear-gradient(transparent 0 3px, #0005 3px 4px);
 }
 
 /* Carrousels à défilement natif */
@@ -851,7 +843,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 }
 
 @media (prefers-contrast: more) {
-  .secret-link::before, .secret-link::after { content: none; }
+  .secret-link::before { content: none; }
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
   .footer { color: var(--black); --line: currentColor; }
@@ -864,7 +856,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 /* La boucle descend de la hauteur exacte du motif Zalgo. */
 @keyframes zalgo {
-  to { transform: translateY(7rem); }
+  to { background-position: 0 0, center 7rem; }
 }
 @keyframes glitch {
   41% { translate: -.7rem; }
