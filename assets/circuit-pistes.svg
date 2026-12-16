@@ -7,6 +7,9 @@
     :target .ligne { animation: signal 2.6s ease-in-out infinite alternate; }
     :target .retour { animation-delay: -2.6s; }
     :target .milieu { animation-delay: -1.3s; }
+    /* Près du titre, seule la luminosité des pistes varie. */
+    #oeuvres:target .ligne > *,
+    #oeuvres:has(#point-titre:target) .ligne > * { stroke-width: 2.5; }
     #oeuvres:target #point-titre, #point-titre:target { display: none; }
   </style>
   <g id="oeuvres">
