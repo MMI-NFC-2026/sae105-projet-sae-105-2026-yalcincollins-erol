@@ -314,9 +314,9 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 .showcase {
   --control-offset: clamp(10rem, 40svh - 6rem, 16rem);
   --trace-gap: 1.5rem;
-  --laptop-width: min(57%, var(--control-offset) * 7 / 6);
+  --model-width: min(57%, var(--control-offset) * 7 / 6);
   --trace-width: min(37vw, var(--control-offset) * 1.15);
-  --trace-inset: min(0px, (100% - var(--laptop-width)) / 2 - var(--trace-width));
+  --trace-inset: min(0px, (100% - var(--model-width)) / 2 - var(--trace-width));
   --trace-center: calc((var(--control-offset) + var(--trace-gap)) / 2);
   isolation: isolate;
   overflow: clip;
@@ -585,19 +585,29 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   background-size: contain;
   opacity: .27;
 }
-/* Le laptop et les pistes restent en place pendant le défilement des couvertures. */
-.laptop, .showcase::before, .showcase::after {
+/* Le laptop est le seul lien de la page secrète. */
+.secret {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.model { display: block; aspect-ratio: 7 / 6; }
+.model img, .model canvas { display: block; width: 100%; height: 100%; }
+.secret .model { width: min(92vw, 95svh, 42rem); }
+
+/* Les pilules et les pistes restent en place pendant le défilement des couvertures. */
+.showcase .model, .showcase::before, .showcase::after {
   position: absolute;
   z-index: 1;
   bottom: var(--trace-center);
 }
-.laptop {
+.showcase .model {
   left: 50%;
   transform: translate(-50%, 50%);
-  width: var(--laptop-width);
-  aspect-ratio: 7 / 6;
+  width: var(--model-width);
+  pointer-events: none;
 }
-.laptop img, .laptop canvas { display: block; width: 100%; height: 100%; }
 .showcase::before, .showcase::after {
   content: "";
   pointer-events: none;
@@ -782,10 +792,12 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .dropdown a:hover::before, .dropdown [aria-current]::before { background: currentColor; }
   .languages a { width: 3.4rem; border-block: 0; }
   .languages [aria-current] { background: var(--surface); box-shadow: inset 0 -4px var(--accent); }
-  .showcase { --control-offset: clamp(12rem, 26svh, 17.5rem); }
+  /* Laisser les deux pilules visibles sous le carrousel sur les écrans larges. */
+  .showcase { --control-offset: clamp(8rem, 40svh - 10rem, 17.5rem); }
   .showcase .cover-inner {
     min-height: clamp(38rem, var(--cover-height), 65rem);
     padding-block: clamp(7.5rem, 16svh, 9.5rem) var(--control-offset);
+    gap: clamp(1rem, 10svh - 4.5rem, 2rem);
   }
   .showcase .controls {
     left: auto;
