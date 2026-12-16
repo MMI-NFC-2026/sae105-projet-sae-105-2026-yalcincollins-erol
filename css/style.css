@@ -95,6 +95,10 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   background: var(--accent);
   transform: skew(-25deg);
 }
+body:not(.home) :is(main, .menu-panel) .eyebrow {
+  justify-content: flex-end;
+  text-align: right;
+}
 body:not(.home) .eyebrow::before {
   width: 1.25rem;
   height: 1.25rem;
@@ -159,6 +163,16 @@ body:not(.home) .eyebrow::before {
   clip-path: var(--notch);
   border-block: 1px solid var(--accent);
   backdrop-filter: blur(14px);
+}
+.bar::before { border: 1px solid var(--accent); }
+.bar::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: var(--accent);
+  clip-path: polygon(0 15.3px, 15.3px 0, 16.7px 0, 0 16.7px);
+  pointer-events: none;
 }
 .brand {
   display: grid;
@@ -356,7 +370,6 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 }
 .cover .eyebrow, .cover-text, .card { text-shadow: 0 1px 5px #000; }
 .cover-text { max-width: 51rem; }
-.cover-text .byline { margin-top: 1.25rem; }
 .showcase {
   --control-offset: clamp(10rem, 40svh - 6rem, 16rem);
   --trace-gap: 1.5rem;
@@ -432,9 +445,12 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
   overflow: hidden;
 }
 .card::before { background: linear-gradient(#000c, #0006 23%, #000d 57%, #000f); }
-/* Recadrer la voiture sous le libellé en retirant le grand vide noir de la photo. */
-.card[href="present.html"] .cover-image { top: -43%; object-position: 55% center; }
-.card[href="present.html"]::before { background: linear-gradient(#000b, #0007 22%, #000 57%); }
+.card[href="present.html"] .cover-image { object-position: 75% 85%; }
+.card[href="present.html"]::before {
+  background:
+    linear-gradient(90deg, #000a, #0006 40%, #0002),
+    linear-gradient(transparent 25%, #0006 70%, #000e 100%);
+}
 .card .icon { filter: none; }
 .card p { color: var(--text); }
 .card .eyebrow { margin-bottom: auto; }
@@ -456,11 +472,55 @@ figcaption strong { display: block; margin-bottom: .15rem; font-size: 1.25rem; f
 /* Articles */
 .reading { max-width: 42rem; padding-block: 2rem 3.5rem; }
 .article-cover .cover-image { object-position: center; }
-.article-cover .eyebrow {
-  justify-content: flex-end;
-  text-align: right;
+.article-cover.present .cover-image { object-position: center 85%; }
+.cover.cinema .cover-image,
+.article-cover.blade-runner-2049 .cover-image { object-position: 100% center; }
+.cover.cinema::before,
+.article-cover.blade-runner-2049::before {
+  background: linear-gradient(transparent 58%, #00000066 76%, #000 100%);
+}
+@media (max-width: 38.99rem) {
+  .cover.cinema .cover-image,
+  .article-cover.blade-runner-2049 .cover-image {
+    top: 0;
+    bottom: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .cover.cinema::before {
+    background: linear-gradient(transparent 27%, #00000066 36%, #000 40%);
+  }
+  .article-cover.blade-runner-2049::before {
+    background: linear-gradient(transparent 52%, #00000088 72%, #000 100%);
+  }
+  .article-cover.blade-runner-2049 .eyebrow { transform: translateY(5rem); }
+  .article-cover.dystopie .cover-inner,
+  .article-cover.blade-runner-2049 .cover-inner {
+    min-height: clamp(24rem, 46svh, 29rem);
+  }
+  .article-cover.neuromancer .cover-text { transform: translateY(3rem); }
+  .article-cover.present { overflow: hidden; }
+  .article-cover.present::before {
+    background:
+      linear-gradient(transparent 78%, #000 100%),
+      linear-gradient(90deg, var(--black), #000000b3 30%, transparent 90%),
+      linear-gradient(#0006, #0002 27%, #00000055 58%, #00000055 100%);
+  }
+  .article-cover.present .cover-image {
+    top: 0;
+    bottom: auto;
+    height: 100%;
+    object-position: 75% 85%;
+  }
+}
+body:not(.home) .article-cover .cover-inner { text-align: left; }
+body:not(.home) :is(main article, .article-cover) .eyebrow {
+  justify-content: flex-start;
+  text-align: left;
   text-shadow: 0 1px 3px #000, 0 0 8px #000;
 }
+.article-cover.blade-runner-2049 .eyebrow { mix-blend-mode: screen; }
 .article-cover.transhumanisme { background: var(--black); }
 .transhumanisme .cover-inner, .neuromancer .cover-inner {
   min-height: 0;
