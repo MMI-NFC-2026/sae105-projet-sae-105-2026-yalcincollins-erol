@@ -209,17 +209,16 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
 .menu-panel [aria-current] .icon { margin-left: auto; }
 .motto { margin-top: 1.5rem; }
 
-/* Le texte déformé reste décoratif, sous le nom du lien. */
+/* Le motif Zalgo défile derrière la flèche du lien secret. */
 .secret-link {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  justify-content: flex-end;
   min-height: 3.75rem;
   padding-inline: .75rem;
   border-block: 1px solid var(--accent);
   background: #1b0000;
-  font-weight: 520;
-  text-shadow: -1px 0 #e80000, 1px 0 #008b98, 0 1px 4px #000;
 }
 .secret-link::before, .secret-link::after {
   content: "";
@@ -234,7 +233,7 @@ h3 { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 560; }
   filter: brightness(1.4);
 }
 .secret-link::after {
-  background: linear-gradient(90deg, #0008 0 42%, transparent 72%, #0008),
+  background: linear-gradient(90deg, transparent 75%, #0009),
               repeating-linear-gradient(transparent 0 3px, #0005 3px 4px);
 }
 
@@ -854,7 +853,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
 
 @media (prefers-contrast: more) {
   .secret-link::before, .secret-link::after { content: none; }
-  .secret-link { text-shadow: none; }
   :root { --accent: #ff7070; --fill: #a10000; --line: var(--accent); --glass: #000; }
   .cover-image { opacity: .25; }
   .footer { color: var(--black); --line: currentColor; }
