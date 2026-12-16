@@ -676,11 +676,11 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   opacity: .35;
 }
 .footer::before {
-  right: 0;
-  top: calc(var(--divider-height) / 2 + 1rem);
-  width: min(40%, 12rem);
-  aspect-ratio: 656 / 320;
-  background-image: var(--duo);
+  right: .35rem;
+  top: calc(var(--divider-height) / 2 + .5rem);
+  width: min(37%, 10rem);
+  aspect-ratio: 320 / 220;
+  background-image: url("../assets/circuit-angle.svg");
 }
 .footer::after {
   right: 0;
@@ -777,6 +777,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .card p:not(.eyebrow) { max-width: 30rem; }
   .footer .wrap { grid-template-columns: 1fr 1fr; }
   .footer nav { grid-row: span 2; }
+  .footer::before { width: clamp(5rem, (100% - var(--max)) / 2 - .5rem, 12rem); }
   .transhumanisme .cover-inner { max-width: 42rem; }
   .neuromancer .cover-inner { min-height: 31rem; }
   .reference, .contact { padding-block: 11rem 5rem; }
@@ -887,7 +888,6 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .contact .page-intro { max-width: 31rem; }
   .footer .wrap { grid-template-columns: 1fr 1fr 1fr; gap: 1rem clamp(2rem, 5vw, 5rem); }
   .footer nav { grid-row: auto; }
-  .footer::before { inset: auto auto .5rem 0; width: min(30%, 24rem); }
   .footer::after { width: clamp(8rem, (100% - var(--max)) / 2 - .5rem, 16rem); }
 }
 
@@ -932,6 +932,7 @@ dialog h2 { font-size: 1.7rem; margin-block: 1.25rem; }
   .divider-wire { animation: signal 2.4s ease-in-out infinite alternate; }
   .divider-bus { animation: courant 2.4s ease-in-out infinite alternate-reverse; }
   /* Le fragment active les tracés animés uniquement si le lecteur le souhaite. */
+  .footer::before { background-image: url("../assets/circuit-angle.svg#pulse"); }
   .feature h2::after { --circuit-oeuvres: url("../assets/circuit-pistes.svg#oeuvres"); }
   :root {
     --traces: url("../assets/circuit-pistes.svg#pulse");
